@@ -1,6 +1,6 @@
 # my-pi
 
-Pedro's public [Pi](https://pi.dev) configuration. Private and SAP-specific parts live in a private dotfiles repo.
+My public [Pi](https://pi.dev) configuration. My private and SAP-specific parts live in my private dotfiles repo.
 
 ## Pi Roam places
 
@@ -8,7 +8,7 @@ Pedro's public [Pi](https://pi.dev) configuration. Private and SAP-specific part
 
 | Place | What it sets |
 |---|---|
-| `places/work` | The coding and git rules in `instructions.md`, Claude Opus 5.5 at medium thinking, the Playwright MCP server |
+| `places/work` | My coding and git rules in `instructions.md`, Claude Opus 5.5 at medium thinking, the Playwright MCP server |
 | `places/quick` | Short answers, Claude Haiku 5.5 at low thinking; skills, AGENTS.md files and prompt templates off |
 
 A place's folder holds:
