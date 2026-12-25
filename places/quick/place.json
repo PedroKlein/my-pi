@@ -1,0 +1,9 @@
+{
+	"id": "quick",
+	"kind": "profile",
+	"name": "Quick",
+	"model": { "model": "claude-haiku-5.5", "thinking": "low" },
+	"skills": { "user": false, "project": false },
+	"agentsFiles": { "serverGlobal": false, "machineGlobal": false, "workingFolder": false },
+	"templates": { "user": false, "project": false }
+}
