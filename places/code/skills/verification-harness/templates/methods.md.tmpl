@@ -1,0 +1,60 @@
+# Verification methods adopted in this repo
+<!--
+  Flexible template: generated from scan/design/improve answers.
+  Keep the headings and table shape; generate the rows from the selected stack(s), risk class,
+  runtime budget, and user-approved methods. Do not copy generic examples as policy.
+
+  Placeholders:
+  {{STACK}}              — normalized stack: go|rust|typescript|docs|infra-gitops|mixed
+  {{RISK_CLASS}}         — ADAC A|B|C|D
+  {{METHOD_ROWS}}        — one row per selected method
+  {{DECLINED_METHODS}}   — waiver summary; full details live in README.md
+-->
+
+This file is the repo-local source of truth for selected verification methods.
+If a method is not listed here, it is not part of this repo's harness — do not enforce it in review or CI.
+
+Stack classification: `{{STACK}}`
+Risk class: `{{RISK_CLASS}}`
+
+## Generation rule
+
+Rows below are generated from the interview/scan, not copied from a canned default.
+For each row, preserve the user's chosen runtime budget and the repo's actual tooling.
+If the repo already has a command, prefer adapting it over replacing it.
+
+## Tier legend
+
+| Tier | When it fires | Cost target |
+|---|---|---|
+| T0 | Every local change and every PR | milliseconds to seconds |
+| T1 | Every PR or changed package/module | seconds to minutes |
+| T2 | Changed surfaces, UI flows, contracts, or nightly | seconds to minutes |
+| T3 | Nightly or manual deep verification | minutes to hours |
+| T4 | Human/LLM judgment with locked rubric | minutes |
+| T5 | Continuous/stochastic/long-running monitors | high |
+
+## Adopted methods
+
+| Tier | Method | Purpose | Exact command | Primary evidence | Counter-metric | Counter command |
+|---|---|---|---|---|---|---|
+{{METHOD_ROWS}}
+
+Row requirements:
+
+- `Exact command` must be copy-paste runnable in this repo.
+- `Counter command` must be executable and must fail when the counter-metric does not hold.
+- No row may say only "run tests", "lint", or "check docs". Name the actual command and flags.
+- If a method is human-only, mark `Exact command` as `manual:<step>` and provide a concrete evidence artifact path.
+
+## Declined methods (summary)
+
+{{DECLINED_METHODS}}
+
+Full waiver details live in [`README.md`](README.md).
+
+## How this file changes
+
+- Adding a method: add a row here, add its runnable command to `commands.md`, and add its counter to `counter-metrics.md`.
+- Removing a method: move its row to the waivers table in `README.md` with date, owner, reason, and revisit trigger.
+- Changing a tier: update the row and state why in the PR body; common reasons are runtime cost or higher/lower risk classification.

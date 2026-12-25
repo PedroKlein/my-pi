@@ -1,0 +1,123 @@
+{
+  "$schema": "https://unpkg.com/@aliou/pi-guardrails@0.24.0/schema.json",
+  "version": "0.24.0",
+  "enabled": true,
+  "applyBuiltinDefaults": true,
+  "features": {
+    "policies": true,
+    "permissionGate": true
+  },
+  "policies": {
+    "rules": [
+      {
+        "id": "secret-files",
+        "description": "Files containing secrets or credentials",
+        "patterns": [
+          { "pattern": ".env" },
+          { "pattern": ".env.*" },
+          { "pattern": ".dev.vars" },
+          { "pattern": "*.pem" },
+          { "pattern": "*.key" },
+          { "pattern": "id_rsa" },
+          { "pattern": "id_ed25519" },
+          { "pattern": "auth.json" },
+          { "pattern": "mcp-auth.json" },
+          { "pattern": "credentials.json" },
+          { "pattern": "service-account*.json" }
+        ],
+        "allowedPatterns": [
+          { "pattern": ".env.example" },
+          { "pattern": ".env.sample" },
+          { "pattern": ".env.test" },
+          { "pattern": "*.example.env" },
+          { "pattern": "*.sample.env" },
+          { "pattern": "*.test.env" },
+          { "pattern": "*.pub" }
+        ],
+        "protection": "noAccess",
+        "onlyIfExists": true
+      }
+    ]
+  },
+  "permissionGate": {
+    "useBuiltinMatchers": true,
+    "patterns": [
+      {
+        "pattern": "(?:^|[;&|]\\s*)git(?:\\s+(?:-C|-c)\\s+(?:\"[^\"]*\"|'[^']*'|\\S+))*\\s+push\\b[^\\n;&|]*(?:\\s--(?:force(?:-with-lease|-if-includes)?|mirror)\\b|\\s-[A-Za-z]*f[A-Za-z]*(?:\\s|$)|\\s\\+\\S)",
+        "description": "force push or history-rewriting refspec",
+        "regex": true
+      },
+      {
+        "pattern": "(?:^|[;&|]\\s*)git(?:\\s+(?:-C|-c)\\s+(?:\"[^\"]*\"|'[^']*'|\\S+))*\\s+(?:reset\\b[^\\n;&|]*--hard\\b|clean\\b[^\\n;&|]*-[A-Za-z]*f|checkout\\s+--\\s|restore\\b[^\\n;&|]*(?:--worktree|-W)\\b|stash\\s+(?:drop|clear)\\b|branch\\b[^\\n;&|]*-D\\b|rebase\\b)",
+        "description": "destructive Git changes or history rewrite",
+        "regex": true
+      },
+      {
+        "pattern": "\\bchmod\\s+(?:-\\S+\\s+)*0?777\\b",
+        "description": "world-writable permissions",
+        "regex": true
+      },
+      {
+        "pattern": ">\\s*/dev/(?:sd|nvme|disk|rdisk)",
+        "description": "write to raw disk device",
+        "regex": true
+      },
+      {
+        "pattern": "\\b(?:[Dd][Rr][Oo][Pp]\\s+(?:[Tt][Aa][Bb][Ll][Ee]|[Dd][Aa][Tt][Aa][Bb][Aa][Ss][Ee])|[Tt][Rr][Uu][Nn][Cc][Aa][Tt][Ee]\\s+[Tt][Aa][Bb][Ll][Ee]|[Dd][Ee][Ll][Ee][Tt][Ee]\\s+[Ff][Rr][Oo][Mm])\\b",
+        "description": "SQL data deletion",
+        "regex": true
+      },
+      {
+        "pattern": "\\b(?:kill\\s+-9|killall|pkill|shutdown|reboot)\\b",
+        "description": "force kill or system shutdown",
+        "regex": true
+      },
+      {
+        "pattern": "\\b(?:systemctl\\s+(?:stop|disable)|launchctl\\s+unload)\\b",
+        "description": "stop or disable a system service",
+        "regex": true
+      },
+      {
+        "pattern": "\\b(?:npm|pnpm|bun)\\s+publish\\b",
+        "description": "publish a package",
+        "regex": true
+      },
+      {
+        "pattern": "\\b(?:curl|wget)\\b[^;\\n]*\\|\\s*(?:sh|bash|zsh)\\b",
+        "description": "pipe a remote script to a shell",
+        "regex": true
+      },
+      {
+        "pattern": "\\beval\\s+\\$\\(",
+        "description": "eval command substitution",
+        "regex": true
+      }
+    ],
+    "requireConfirmation": true,
+    "allowedPatterns": [],
+    "autoDenyPatterns": [
+      {
+        "pattern": ">\\s*/dev/sda\\b",
+        "description": "never write to the primary disk",
+        "regex": true,
+        "terminate": true
+      },
+      {
+        "pattern": "\\bmkfs(?:\\.\\S+)?\\s+/dev/sda\\b",
+        "description": "never format the primary disk",
+        "regex": true,
+        "terminate": true
+      },
+      {
+        "pattern": ":(){ :|:& };:",
+        "description": "never run a fork bomb",
+        "terminate": true
+      }
+    ]
+  },
+  "onboarding": {
+    "completed": true,
+    "completedAt": "2026-04-16T18:22:06.828Z",
+    "version": "0.9.0-20260327"
+  }
+}

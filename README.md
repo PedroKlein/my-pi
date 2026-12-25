@@ -1,6 +1,21 @@
 # my-pi
 
-My public [Pi](https://pi.dev) configuration. My private and SAP-specific parts live in my private dotfiles repo.
+My public [Pi](https://pi.dev) configuration, for both the pi CLI and Pi Roam. My private and SAP-specific parts live in my private dotfiles repo, whose installer clones this repo and links it into `~`.
+
+## Layout
+
+| Path | What it is | Read by |
+|---|---|---|
+| `home/` | A [GNU Stow](https://www.gnu.org/software/stow/) package linked into `~` file by file (`stow --no-folding --dir . --target ~ home`) | |
+| `home/.agents/skills/` | Skills for every session: writing, diagrams, interviews, skill authoring | CLI and Roam |
+| `home/.pi/agent/settings.json` | CLI packages, model route, tools, retry and the extra `skills` folders below | CLI |
+| `home/.pi/agent/{keybindings,web-search,pi-term}.json` | CLI settings | CLI |
+| `home/.pi/agent/extensions/` | `guardrails.json` and `theme-live-reload.ts` | CLI |
+| `home/.pi/agent/agents/` | Subagent definitions (reviewers, planner, scout, oracle…) | CLI |
+| `home/.pi/agent/prompts/` | Prompt templates; `home/.config/pi/prompts/` links them for Roam | CLI and Roam |
+| `home/.pi/agent/APPEND_SYSTEM.md` | A link to `places/code/instructions.md` | CLI |
+| `home/.claude/skills/`, `home/.claude-work/skills/` | The subset of skills Claude Code gets, as links | Claude Code |
+| `places/` | Pi Roam profiles (below) | Roam; the CLI reads `places/code/skills` through `settings.json` |
 
 ## Pi Roam places
 
@@ -8,8 +23,10 @@ My public [Pi](https://pi.dev) configuration. My private and SAP-specific parts 
 
 | Place | What it sets |
 |---|---|
-| `places/work` | My coding and git rules in `instructions.md`, Claude Opus 5.5 at medium thinking, the Playwright MCP server |
+| `places/code` | Any programming. My coding and git rules in `instructions.md`, my coding skills in `skills/`, Claude Opus 5.5 at medium thinking, the Playwright MCP server |
 | `places/quick` | Short answers, Claude Haiku 5.5 at low thinking; skills, AGENTS.md files and prompt templates off |
+
+My SAP profile lives in my dotfiles and is imported inside Code: Code › SAP › (later) Concur, each level adding only its own instructions, skills and MCP servers. Workstreams go under the deepest profile they need.
 
 A place's folder holds:
 
@@ -18,4 +35,4 @@ A place's folder holds:
 - `skills/<name>/SKILL.md`: skills offered to those sessions.
 - `memory.md` (workstreams, optional): taken as the workstream's memory when it has none yet.
 
-Import a place from its folder in the place's view (Overview, *Import here*) or with the agents' `import` tool. A folder inside a local repo is kept as `github.com/PedroKlein/my-pi/places/work`, so the same places work on any machine where `repos` has the repo.
+Import a place from its folder in the place's view (Overview, *Import here*) or with the agents' `import` tool. A folder inside a local repo is kept as `github.com/PedroKlein/my-pi/places/code`, so the same places work on any machine where `repos` has the repo.

@@ -1,0 +1,245 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://verify-harness.local/schemas/acceptance.schema.json",
+  "title": "Verification Receipt",
+  "description": "Per-task acceptance receipt: maps each acceptance criterion to evidence bound to a specific git SHA. Default receipts provide non-cryptographic provenance only; optional signing/attestation fields can raise trust for untrusted boundaries. See .agents/skills/verification-harness/SKILL.md.",
+  "type": "object",
+  "required": [
+    "task_id",
+    "generated_at",
+    "git_sha",
+    "git_clean",
+    "provenance",
+    "criteria"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "description": "Stable identifier for the task this receipt verifies (e.g. slug, plan task id, or issue id). Path separators and `..` are not allowed because helpers use this value in file paths.",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._:-]+$",
+      "not": {
+        "pattern": "\\.\\."
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "description": "ISO-8601 UTC timestamp when the receipt was written.",
+      "format": "date-time"
+    },
+    "git_sha": {
+      "type": "string",
+      "description": "Full 40-character SHA of HEAD when the receipt was written.",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "git_clean": {
+      "type": "boolean",
+      "description": "True iff `git status --porcelain` was empty at generation time. False marks the receipt as provisional."
+    },
+    "builder_agent": {
+      "type": "string",
+      "description": "Optional: agent name/model that produced the work (for cross-family judge separation)."
+    },
+    "reviewer_agents": {
+      "type": "array",
+      "description": "Optional: verifier agents that produced verdicts, for cross-family record-keeping.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional free-form notes (e.g., environmental context, follow-up items)."
+    },
+    "provenance": {
+      "type": "object",
+      "description": "How to trust this receipt. Default write-receipt.sh emits kind=sha-binding and cryptographic=false: it prevents stale-evidence confusion but does not prevent forgery by someone who can edit files.",
+      "required": [
+        "kind",
+        "cryptographic"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "sha-binding",
+            "signed-receipt",
+            "signed-commit",
+            "external-attestation"
+          ],
+          "description": "sha-binding = non-cryptographic local provenance; signed-* or external-attestation = cryptographically or service-backed provenance."
+        },
+        "cryptographic": {
+          "type": "boolean",
+          "description": "False for plain SHA-bound receipts; true only when signature or external attestation is independently verifiable."
+        },
+        "commit_signature_verified": {
+          "type": "boolean",
+          "description": "True if `git verify-commit HEAD` or platform commit-signature verification succeeded."
+        },
+        "signer": {
+          "type": "string",
+          "description": "Optional signer identity (GPG key fingerprint, SSH signing key, Sigstore identity, or attestation issuer)."
+        },
+        "signature_path": {
+          "type": "string",
+          "description": "Optional repo-relative path to a detached receipt signature, e.g. receipts/<task-id>.json.sig."
+        },
+        "attestation_uri": {
+          "type": "string",
+          "description": "Optional URI for an out-of-band timestamped attestation, CI run, artifact registry attestation, or transparency-log entry."
+        },
+        "verification_command": {
+          "type": "string",
+          "description": "Optional command a reviewer can run to verify the signature or attestation."
+        }
+      }
+    },
+    "criteria": {
+      "type": "array",
+      "description": "One entry per acceptance criterion, in the order they were declared.",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/criterion"
+      }
+    }
+  },
+  "definitions": {
+    "criterion": {
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "verify_command",
+        "counter_metric",
+        "counter_metric_command",
+        "evidence_type",
+        "evidence_paths",
+        "counter_metric_holds",
+        "status",
+        "verified_at",
+        "verified_against_sha"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable id, e.g., AC-1. Path separators and `..` are not allowed because helpers use this value in file paths.",
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "not": {
+            "pattern": "\\.\\."
+          }
+        },
+        "description": {
+          "type": "string",
+          "description": "The observable behavior being asserted.",
+          "minLength": 1
+        },
+        "verify_command": {
+          "type": "string",
+          "description": "Exact command (or human step) that produces the evidence. Must be reproducible.",
+          "minLength": 1
+        },
+        "counter_metric": {
+          "type": "string",
+          "description": "The Goodhart-Law counter that must also hold for the primary claim to be trusted.",
+          "minLength": 1
+        },
+        "counter_metric_command": {
+          "type": "string",
+          "description": "Exact command that checks the counter-metric. Must be executable and reproducible; its exit code determines counter_metric_holds.",
+          "minLength": 1
+        },
+        "evidence_type": {
+          "type": "string",
+          "enum": [
+            "test",
+            "screenshot",
+            "log",
+            "file",
+            "manual",
+            "snapshot",
+            "contract",
+            "property",
+            "mutation",
+            "fuzz",
+            "diff",
+            "other"
+          ]
+        },
+        "evidence_paths": {
+          "type": "array",
+          "description": "One or more paths (repo-relative) or URIs pointing at evidence artifacts. Empty array is invalid.",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "counter_metric_holds": {
+          "type": "boolean",
+          "description": "Whether the counter-metric was checked and holds. Absent = unchecked = suspect."
+        },
+        "counter_evidence_path": {
+          "type": "string",
+          "description": "Optional repo-relative path to the counter-metric evidence log produced by counter_metric_command.",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "pending",
+            "blocked",
+            "skipped",
+            "not-applicable",
+            "provisional"
+          ]
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 UTC timestamp when the verify_command was run."
+        },
+        "verified_against_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "description": "SHA at the time of run. Must equal the receipt's git_sha for admissible evidence."
+        },
+        "verifier_agent": {
+          "type": "string",
+          "description": "Optional: which agent (or human) produced this verdict."
+        },
+        "evidence_quote": {
+          "type": "string",
+          "description": "Optional: exact text (or path:line) quoted from evidence that supports the verdict."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional free-form notes."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "counter_metric_holds": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

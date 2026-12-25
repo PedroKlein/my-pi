@@ -1,0 +1,127 @@
+#!/usr/bin/env bash
+# write-receipt.sh — produce an acceptance receipt for a task.
+#
+# Reads:  .agents/verification/runs/<task-id>/plan.json  (criteria list)
+# Writes: .agents/verification/receipts/<task-id>.json   (matches acceptance.schema.json)
+# Also:   .agents/verification/evidence/<task-id>/<AC>.{verify,counter}.log per criterion
+#
+# Requires: jq, git, bash 4+.
+#
+# Usage:
+#   ./.agents/verification/scripts/write-receipt.sh <task-id>
+#
+# Exit codes:
+#   0 — receipt written (all criteria and counter-metrics pass)
+#   1 — usage error, invalid plan, dirty/untrusted path, or any criterion/counter failed
+#
+# Notes:
+#   - Records HEAD SHA and clean status. Receipt is "provisional" if the working
+#     tree is dirty; only clean-tree receipts are admissible as final evidence.
+#   - Emits provenance.kind="sha-binding" and provenance.cryptographic=false.
+#     This prevents stale-evidence confusion but is NOT a cryptographic attestation.
+#     If the repo needs tamper evidence, sign the receipt or require signed commits.
+#   - Runs each criterion's verify_command and counter_metric_command separately.
+#     A criterion only passes when both commands exit 0.
+#   - Uses `while read < <(...)` (not `for row in $(...)`) to preserve JSON that
+#     contains spaces. Word-splitting JSON is a bug; this helper avoids it.
+
+set -euo pipefail
+
+TASK_ID="${1:?usage: write-receipt.sh <task-id>}"
+BASE=".agents/verification"
+
+valid_id_re='^[A-Za-z0-9._:-]+$'
+if [[ ! "$TASK_ID" =~ $valid_id_re ]] || [[ "$TASK_ID" == *..* ]]; then
+  echo "invalid task id: $TASK_ID" >&2
+  echo "allowed: letters, digits, dot, underscore, colon, dash; no path separators or '..'" >&2
+  exit 1
+fi
+
+PLAN="$BASE/runs/$TASK_ID/plan.json"
+[ -f "$PLAN" ] || { echo "no plan at $PLAN" >&2; exit 1; }
+
+if ! jq -e --arg re "$valid_id_re" '
+  (.criteria | type == "array" and length > 0)
+  and all(.criteria[];
+    (.id | type == "string" and test($re) and (contains("..") | not))
+    and (.description | type == "string" and length > 0)
+    and (.verify_command | type == "string" and length > 0)
+    and (.counter_metric | type == "string" and length > 0)
+    and (.counter_metric_command | type == "string" and length > 0)
+  )
+' "$PLAN" >/dev/null; then
+  echo "invalid plan: each criterion needs id, description, verify_command, counter_metric, counter_metric_command" >&2
+  exit 1
+fi
+
+HEAD_SHA="$(git rev-parse HEAD)"
+if [ -z "$(git status --porcelain)" ]; then GIT_CLEAN=true; else GIT_CLEAN=false; fi
+NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+mkdir -p "$BASE/receipts" "$BASE/evidence/$TASK_ID"
+
+RESULTS="[]"
+ANY_FAIL=0
+while IFS= read -r row; do
+  ID=$(echo "$row" | jq -r '.id')
+  DESC=$(echo "$row" | jq -r '.description')
+  CMD=$(echo "$row" | jq -r '.verify_command')
+  COUNTER=$(echo "$row" | jq -r '.counter_metric')
+  COUNTER_CMD=$(echo "$row" | jq -r '.counter_metric_command')
+  ETYPE=$(echo "$row" | jq -r '.evidence_type // "log"')
+  VERIFY_EVIDENCE="$BASE/evidence/$TASK_ID/$ID.verify.log"
+  COUNTER_EVIDENCE="$BASE/evidence/$TASK_ID/$ID.counter.log"
+  START="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+  if bash -c "$CMD" > "$VERIFY_EVIDENCE" 2>&1; then
+    VERIFY_OK=true
+  else
+    VERIFY_OK=false
+  fi
+
+  if bash -c "$COUNTER_CMD" > "$COUNTER_EVIDENCE" 2>&1; then
+    COUNTER_OK=true
+  else
+    COUNTER_OK=false
+  fi
+
+  if [ "$VERIFY_OK" = true ] && [ "$COUNTER_OK" = true ]; then
+    STATUS="pass"
+  else
+    STATUS="fail"
+    ANY_FAIL=1
+  fi
+
+  RESULTS=$(echo "$RESULTS" | jq --arg id "$ID" --arg desc "$DESC" --arg cmd "$CMD" \
+    --arg counter "$COUNTER" --arg counter_cmd "$COUNTER_CMD" --arg etype "$ETYPE" \
+    --arg verify_ev "$VERIFY_EVIDENCE" --arg counter_ev "$COUNTER_EVIDENCE" \
+    --arg status "$STATUS" --arg start "$START" --arg sha "$HEAD_SHA" \
+    --argjson counter_ok "$COUNTER_OK" '
+    . + [{
+      id: $id, description: $desc, verify_command: $cmd,
+      counter_metric: $counter, counter_metric_command: $counter_cmd,
+      evidence_type: $etype, evidence_paths: [$verify_ev, $counter_ev],
+      counter_metric_holds: $counter_ok, counter_evidence_path: $counter_ev,
+      status: $status, verified_at: $start, verified_against_sha: $sha
+    }]')
+done < <(jq -c '.criteria[]' "$PLAN")
+
+VERIFY_COMMAND="git rev-parse HEAD && test -z \"\$(git status --porcelain)\" && jq -e --arg sha \"\$(git rev-parse HEAD)\" '.git_sha == \$sha and .git_clean == true' $BASE/receipts/$TASK_ID.json"
+
+jq -n --arg task "$TASK_ID" --arg now "$NOW" --arg sha "$HEAD_SHA" \
+      --arg verify_cmd "$VERIFY_COMMAND" \
+      --argjson clean "$GIT_CLEAN" --argjson crit "$RESULTS" '{
+  task_id: $task,
+  generated_at: $now,
+  git_sha: $sha,
+  git_clean: $clean,
+  provenance: {
+    kind: "sha-binding",
+    cryptographic: false,
+    commit_signature_verified: false,
+    verification_command: $verify_cmd
+  },
+  criteria: $crit
+}' > "$BASE/receipts/$TASK_ID.json"
+
+echo "Receipt: $BASE/receipts/$TASK_ID.json"
+exit $ANY_FAIL

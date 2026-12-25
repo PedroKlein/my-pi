@@ -1,0 +1,135 @@
+# GitHub Actions workflow for verification-harness scaffolds.
+#
+# Flexible template: generated from methods.md and commands.md.
+# Keep the receipt smoke/check jobs; generate the project command block from selected methods.
+#
+# Substitution notes:
+# - STACK: go|rust|typescript|docs|infra-gitops|mixed
+# - SETUP_STEPS: one or more YAML steps at normal step indentation
+# - VERIFY_COMMANDS: shell lines indented inside the run block
+# - RECEIPTS_ARTIFACT: directory path, normally .agents/verification/receipts
+
+name: verify
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Selected verification gates · {{STACK}}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      {{SETUP_STEPS}}
+      - name: Run generated verification commands
+        shell: bash
+        run: |
+          set -euo pipefail
+{{VERIFY_COMMANDS}}
+
+  receipts-verify:
+    name: Receipts · smoke and admissibility
+    runs-on: ubuntu-latest
+    needs: verify
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      {{SETUP_STEPS}}
+      - name: Produce harness smoke receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .agents/verification/runs/harness-smoke-ci
+          cat > .agents/verification/runs/harness-smoke-ci/plan.json <<'JSON'
+          {
+            "criteria": [
+              {
+                "id": "AC-smoke-ci",
+                "description": "The verification harness can produce an admissible CI smoke receipt.",
+                "verify_command": "test -f AGENTS.md || test -f README.md || test -f .gitignore",
+                "counter_metric": "The counter command ran independently of the primary verify command.",
+                "counter_metric_command": "test -n \"$(git rev-parse HEAD)\"",
+                "evidence_type": "log"
+              }
+            ]
+          }
+          JSON
+          chmod +x .agents/verification/scripts/write-receipt.sh
+          .agents/verification/scripts/write-receipt.sh harness-smoke-ci
+
+      - name: Check receipts are bound to current HEAD and counters hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          HEAD_SHA="$(git rev-parse HEAD)"
+          receipts_dir="{{RECEIPTS_ARTIFACT}}"
+          required_manifest=".agents/verification/required-receipts.txt"
+          valid_id_re='^[A-Za-z0-9._:-]+$'
+
+          if [[ ! -d "$receipts_dir" ]]; then
+            echo "::error::receipts directory missing: $receipts_dir"
+            exit 1
+          fi
+
+          if [[ -f "$required_manifest" ]]; then
+            while IFS= read -r receipt || [[ -n "$receipt" ]]; do
+              [[ -z "$receipt" || "$receipt" =~ ^# ]] && continue
+              if [[ ! "$receipt" =~ $valid_id_re || "$receipt" == *..* ]]; then
+                echo "::error file=$required_manifest::invalid receipt id: $receipt"
+                exit 1
+              fi
+              if [[ ! -f "$receipts_dir/$receipt.json" ]]; then
+                echo "::error file=$required_manifest::required receipt missing: $receipt"
+                exit 1
+              fi
+            done < "$required_manifest"
+          fi
+
+          any_bad=0
+          found_receipt=0
+          while IFS= read -r f; do
+            found_receipt=1
+            if ! jq -e --arg sha "$HEAD_SHA" '
+              .git_sha == $sha
+              and .git_clean == true
+              and (.provenance.kind | length > 0)
+              and (.criteria | length > 0)
+              and all(.criteria[];
+                .status == "pass"
+                and .verified_against_sha == $sha
+                and .counter_metric_holds == true
+              )
+            ' "$f" >/dev/null; then
+              echo "::error file=$f::receipt not admissible against $HEAD_SHA (stale SHA, dirty tree, non-passing criterion, or missing counter_metric_holds=true)"
+              any_bad=1
+            fi
+          done < <(find "$receipts_dir" -name '*.json' -print)
+
+          if [[ "$found_receipt" -eq 0 ]]; then
+            echo "::error::no receipts found under $receipts_dir"
+            exit 1
+          fi
+          exit $any_bad
+
+      - name: Upload receipts artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: receipts
+          path: {{RECEIPTS_ARTIFACT}}

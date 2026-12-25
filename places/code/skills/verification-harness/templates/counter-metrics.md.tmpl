@@ -1,0 +1,50 @@
+# Counter-metrics
+<!--
+  Flexible template: generate project-specific rows from selected methods.
+  The canonical pairs below are a menu, not mandatory defaults.
+
+  Placeholders:
+  {{COUNTER_METRIC_ROWS}} — one row per adopted gate from methods.md
+-->
+
+Every accepted gate is a two-part claim:
+
+1. Primary metric: the thing we want to prove.
+2. Counter-metric: the anti-gaming check that becomes harder to fake when the primary is gamed.
+
+Each acceptance criterion must include both a `verify_command` and an executable
+`counter_metric_command`. A counter named in prose but not checked by command is not a counter.
+
+## Adopted counter-metrics
+
+| Gate | Primary metric | Counter-metric | Counter command | Attack defeated |
+|---|---|---|---|---|
+{{COUNTER_METRIC_ROWS}}
+
+## Canonical pair menu
+
+Use this menu while generating rows; adapt to the repo's actual stack and tools.
+Do not include a row unless the project selected the matching gate.
+
+| Primary metric | Typical counter-metric | Attack defeated |
+|---|---|---|
+| Line/branch coverage | Mutation score on the same module | Coverage padding without assertions |
+| Tests pass | No test loosened/skipped/disabled in same change | Making tests easier instead of making code correct |
+| Lint/style clean | Complexity and suppression budget unchanged | Formatting hides growing complexity or suppressions |
+| Typecheck clean | No new escape hatches (`any`, ignores, unchecked casts, unsafe unwraps) | Defeating the typechecker |
+| Snapshot/golden pass | Human-reviewed diff; no update flag in CI | Blind snapshot refresh masks regression |
+| Performance within budget | Representative fixture + repeated runs | Toy fixture inflates performance |
+| Docs updated | New-reader question answered, not diff restated | Cosmetic docs update passes gate |
+| Bug regression fixed | Test fails on pre-fix commit and passes on fix | Test does not cover reported failure mode |
+| Security scan clean | Suppressions have owner, mitigation, expiry | Permanent advisory-ignore drift |
+| CI green | Receipt exists with `counter_metric_holds: true` and current SHA | Green CI via skipped checks |
+
+## Adding a new pair
+
+A new pair is ready only when you can answer all three:
+
+1. What exact primary metric is being claimed?
+2. How could an honest-but-rushed agent game that metric?
+3. What executable counter command makes that gaming harder?
+
+If any answer is vague, do not add the gate yet. Record a waiver or ask the user.

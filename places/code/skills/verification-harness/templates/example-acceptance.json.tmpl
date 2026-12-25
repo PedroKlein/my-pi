@@ -1,0 +1,79 @@
+{
+  "task_id": "example-order-endpoint",
+  "generated_at": "2026-01-15T14:32:00Z",
+  "git_sha": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+  "git_clean": true,
+  "builder_agent": "example/builder-model",
+  "reviewer_agents": [
+    "example/reviewer-model-family-b"
+  ],
+  "notes": "Example receipt with three criteria: happy path, failure path, boundary path.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "description": "POST /orders with a valid body returns 201 and creates exactly one row in orders.",
+      "verify_command": "curl -s -o evidence/AC-1-body.json -w '%{http_code}\\n' -H 'content-type: application/json' -X POST http://localhost:8080/orders -d @tests/fixtures/valid-order.json > evidence/AC-1-status.log && psql -h localhost -U app -d app -c 'SELECT COUNT(*) FROM orders' > evidence/AC-1-count.log",
+      "counter_metric": "internal/orders/handler_test.go was not modified in the same commit as internal/orders/handler.go",
+      "evidence_type": "test",
+      "evidence_paths": [
+        "evidence/AC-1-status.log",
+        "evidence/AC-1-body.json",
+        "evidence/AC-1-count.log"
+      ],
+      "counter_metric_holds": true,
+      "status": "pass",
+      "verified_at": "2026-01-15T14:31:12Z",
+      "verified_against_sha": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+      "verifier_agent": "example/reviewer-model-family-b",
+      "evidence_quote": "AC-1-status.log line 1: '201'; AC-1-count.log line 3: ' 1' (before was 0).",
+      "counter_metric_command": "test -s evidence/AC-1-status.log",
+      "counter_evidence_path": ".agents/verification/evidence/example/AC-1.counter.log"
+    },
+    {
+      "id": "AC-2",
+      "description": "POST /orders with a malformed JSON body returns 400 and error.code = 'invalid_json'; the orders table is unchanged.",
+      "verify_command": "curl -s -o evidence/AC-2-body.json -w '%{http_code}\\n' -H 'content-type: application/json' -X POST http://localhost:8080/orders --data-binary '{\"broken\"' > evidence/AC-2-status.log && psql -h localhost -U app -d app -c 'SELECT COUNT(*) FROM orders' > evidence/AC-2-count.log",
+      "counter_metric": "Regression test tests/integration/invalid_json_test.go fails on the pre-fix commit (verified by running it against HEAD~1)",
+      "evidence_type": "test",
+      "evidence_paths": [
+        "evidence/AC-2-status.log",
+        "evidence/AC-2-body.json",
+        "evidence/AC-2-count.log",
+        "evidence/AC-2-pre-fix-fail.log"
+      ],
+      "counter_metric_holds": true,
+      "status": "pass",
+      "verified_at": "2026-01-15T14:31:34Z",
+      "verified_against_sha": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+      "verifier_agent": "example/reviewer-model-family-b",
+      "evidence_quote": "AC-2-status.log line 1: '400'; AC-2-body.json contains '\"code\":\"invalid_json\"'; AC-2-pre-fix-fail.log shows the same test asserting on HEAD~1 fails with status 500.",
+      "counter_metric_command": "test -s evidence/AC-2-status.log",
+      "counter_evidence_path": ".agents/verification/evidence/example/AC-2.counter.log"
+    },
+    {
+      "id": "AC-3",
+      "description": "POST /orders with quantity = 0 (boundary) returns 422 and error.code = 'quantity_out_of_range'; property test rapid.Check verifies the same behavior for any quantity <= 0 or > 10000.",
+      "verify_command": "go test -run TestPostOrdersQuantityBoundary -v ./internal/orders > evidence/AC-3-test.log && go test -run TestPostOrdersQuantityProperty -v -count=1 ./internal/orders > evidence/AC-3-property.log",
+      "counter_metric": "Property test uses rapid.Check with 1024 cases; a shrunk counter-example was captured on a prior failure and committed as tests/regression/quantity_zero_test.go",
+      "evidence_type": "property",
+      "evidence_paths": [
+        "evidence/AC-3-test.log",
+        "evidence/AC-3-property.log"
+      ],
+      "counter_metric_holds": true,
+      "status": "pass",
+      "verified_at": "2026-01-15T14:31:58Z",
+      "verified_against_sha": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+      "verifier_agent": "example/reviewer-model-family-b",
+      "evidence_quote": "AC-3-test.log: '--- PASS: TestPostOrdersQuantityBoundary (0.02s)'; AC-3-property.log: 'rapid: passed 1024 cases (elapsed 210ms)'.",
+      "counter_metric_command": "test -s evidence/AC-3-test.log",
+      "counter_evidence_path": ".agents/verification/evidence/example/AC-3.counter.log"
+    }
+  ],
+  "provenance": {
+    "kind": "sha-binding",
+    "cryptographic": false,
+    "commit_signature_verified": false,
+    "verification_command": "git rev-parse HEAD && test -z \"$(git status --porcelain)\" && jq -e --arg sha \"$(git rev-parse HEAD)\" '.git_sha == $sha and .git_clean == true' .agents/verification/receipts/example-order-endpoint.json"
+  }
+}

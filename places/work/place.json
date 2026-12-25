@@ -1,9 +1,0 @@
-{
-	"id": "work",
-	"kind": "profile",
-	"name": "Work",
-	"model": { "model": "claude-opus-5.5", "thinking": "medium" },
-	"mcp": {
-		"playwright": { "command": "npx", "args": ["-y", "@playwright/mcp@0.0.79"] }
-	}
-}

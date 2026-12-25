@@ -1,0 +1,117 @@
+{
+  "packages": [
+    "npm:@plannotator/pi-extension",
+    "npm:pi-web-access",
+    "npm:@aliou/pi-guardrails",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-alert",
+    "npm:pi-subagents",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/auto-retry",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/caffeinate",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-ask",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-focus",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-memory",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-repos",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-ssh-session",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-status",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-task",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-term",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-todo",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-adhd",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-audit",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-gateway",
+    "~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-github",
+    "npm:pi-token-burden",
+    "npm:pi-agent-browser-native",
+    "npm:@dietrichgebert/ponytail",
+    "~/.pi/private-packages/custom-provider"
+  ],
+  "defaultThinkingLevel": "high",
+  "defaultTools": [
+    "read",
+    "bash",
+    "edit",
+    "write",
+    "+codemode"
+  ],
+  "theme": "current",
+  "hideThinkingBlock": false,
+  "retry": {
+    "enabled": true,
+    "maxRetries": 3,
+    "baseDelayMs": 2000,
+    "provider": {
+      "maxRetryDelayMs": 60000
+    }
+  },
+  "pi-alert": {
+    "toolAlerts": {
+      "ask_user": "Waiting for your answer"
+    }
+  },
+  "enableSkillCommands": true,
+  "lastChangelogVersion": "1.10.0",
+  "subagents": {
+    "watchdog": {
+      "enabled": true,
+      "main": {
+        "model": "gateway/light-2",
+        "thinking": "high"
+      }
+    }
+  },
+  "pi-github": {
+    "shellMutationGuard": false
+  },
+  "pi-repos": {
+    "storageDir": "~/Dev/pi-repos",
+    "summaryModel": "gateway/medium-1",
+    "hooks": {
+      "pre-remove": [
+        {
+          "command": "repos",
+          "args": [
+            "audit",
+            "{name}"
+          ],
+          "timeout": 10000
+        }
+      ]
+    }
+  },
+  "deviceId": "2ca8624f-e3a9-42de-a6c9-ae809ee73d0a",
+  "defaultProvider": "gateway",
+  "defaultModel": "heavy-1",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
+    "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.24.2",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-alert\",\"scope\":\"user\"}": "0.2.1",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/auto-retry\",\"scope\":\"user\"}": "0.2.0",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/caffeinate\",\"scope\":\"user\"}": "0.2.1",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-ask\",\"scope\":\"user\"}": "0.3.0",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-focus\",\"scope\":\"user\"}": "0.2.1",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-memory\",\"scope\":\"user\"}": "1.0.1",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-repos\",\"scope\":\"user\"}": "0.2.0",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-ssh-session\",\"scope\":\"user\"}": "0.2.0",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-status\",\"scope\":\"user\"}": "0.2.1",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-task\",\"scope\":\"user\"}": "0.4.0",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-term\",\"scope\":\"user\"}": "0.2.1",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-todo\",\"scope\":\"user\"}": "0.2.0",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-adhd\",\"scope\":\"user\"}": "0.2.1",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-audit\",\"scope\":\"user\"}": "0.1.1",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-gateway\",\"scope\":\"user\"}": "0.6.0",
+    "{\"source\":\"~/Dev/github.com/PedroKlein/pi-extensions/main/packages/pi-github\",\"scope\":\"user\"}": "0.2.0",
+    "{\"source\":\"npm:pi-token-burden\",\"scope\":\"user\"}": "0.6.5",
+    "{\"source\":\"npm:pi-agent-browser-native\",\"scope\":\"user\"}": "0.9.90"
+  },
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  },
+  "skills": [
+    "~/Dev/github.com/PedroKlein/my-pi/main/places/code/skills",
+    "~/dotfiles/places/sap/skills"
+  ]
+}

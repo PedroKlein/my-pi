@@ -1,0 +1,112 @@
+# Verification commands
+<!--
+  Flexible template: generated from the selected methods in methods.md.
+  Keep commands exact and repo-native. Do not install or introduce tools the user declined.
+
+  Placeholders:
+  {{ENVIRONMENT_SETUP}}       — env vars, paths, tool versions, package-manager notes
+  {{EVERY_CHANGE_COMMANDS}}   — T0 commands, one per line
+  {{EVERY_PR_COMMANDS}}       — T1/T2 commands selected for PRs
+  {{DEEP_COMMANDS}}           — nightly/on-demand commands
+  {{RECEIPT_CMD}}             — usually ./.agents/verification/scripts/write-receipt.sh <task-id>
+-->
+
+This file contains the exact commands for this repo's harness. Every command is generated from
+repo context and user-approved methods; there are no universal defaults.
+
+## Environment setup
+
+```sh
+{{ENVIRONMENT_SETUP}}
+```
+
+Setup rules:
+
+- Pin tool versions in the repo's native dependency manager when possible.
+- Prefer existing scripts/configs over new wrappers.
+- Do not require global tools unless the README names the install command and version.
+
+## Every-change commands
+
+Run before claiming a task done and in CI for every PR.
+
+```sh
+{{EVERY_CHANGE_COMMANDS}}
+```
+
+## Every-PR commands
+
+Run on every PR when applicable to changed files.
+
+```sh
+{{EVERY_PR_COMMANDS}}
+```
+
+## Deep commands
+
+Slow checks; run nightly, manually, or when the touched surface warrants it.
+
+```sh
+{{DEEP_COMMANDS}}
+```
+
+## Receipt generation
+
+After running acceptance-criteria verification, produce the receipt:
+
+```sh
+{{RECEIPT_CMD}}
+```
+
+The receipt helper expects `.agents/verification/runs/<task-id>/plan.json` with criteria containing:
+
+- `id`
+- `description`
+- `verify_command`
+- `counter_metric`
+- `counter_metric_command`
+- `evidence_type`
+
+The helper runs `verify_command` and `counter_metric_command` separately and captures both logs.
+
+## Local receipt check
+
+Before opening a PR, confirm every local receipt binds to HEAD and every counter held:
+
+```sh
+set -euo pipefail
+HEAD_SHA="$(git rev-parse HEAD)"
+if [ -n "$(git status --porcelain)" ]; then
+  echo "Working tree dirty — receipts are not admissible. Commit or stash before verifying."
+  exit 1
+fi
+found=0
+for f in .agents/verification/receipts/*.json; do
+  [ -f "$f" ] || continue
+  found=1
+  jq -e --arg sha "$HEAD_SHA" '
+    .git_sha == $sha
+    and .git_clean == true
+    and (.provenance.kind | length > 0)
+    and (.criteria | length > 0)
+    and all(.criteria[];
+      .status == "pass"
+      and .verified_against_sha == $sha
+      and .counter_metric_holds == true
+    )
+  ' "$f" >/dev/null || { echo "stale, non-passing, or counter-metric-missing: $f"; exit 1; }
+done
+if [ "$found" -eq 0 ]; then
+  echo "No receipts found. Run {{RECEIPT_CMD}} before opening a PR."
+  exit 1
+fi
+echo "All receipts admissible against $HEAD_SHA."
+```
+
+## Command hygiene rules
+
+1. Full flags, always. A tool name alone is not a command.
+2. No shell magic that hides exits. Use `set -euo pipefail` in scripts.
+3. No `|| true` unless the ignored failure is documented on the same line.
+4. Deterministic pass only. Retry-passed is not passed.
+5. If a command is too slow for its tier, move the method to a slower tier or waive it explicitly.

@@ -1,0 +1,50 @@
+{
+  "defaults": {
+    "width": "95%",
+    "height": "95%",
+    "anchor": "center",
+    "closeKey": "ctrl+q",
+    "holdOnExit": false,
+    "toggle": false,
+    "notify": false,
+    "borderColor": "accent"
+  },
+  "apps": [
+    {
+      "name": "lazygit",
+      "key": "ctrl+shift+g",
+      "cmd": "lazygit",
+      "width": "90%",
+      "height": "85%"
+    },
+    {
+      "name": "lazydocker",
+      "key": "ctrl+shift+d",
+      "cmd": "lazydocker",
+      "width": "90%",
+      "height": "85%",
+      "if": "which lazydocker"
+    },
+    {
+      "name": "k9s",
+      "key": "ctrl+shift+k",
+      "cmd": "k9s",
+      "width": "95%",
+      "height": "90%",
+      "if": "which k9s"
+    },
+    {
+      "name": "nvim",
+      "key": "ctrl+shift+e",
+      "cmd": "nvim .",
+      "width": "95%",
+      "height": "95%"
+    },
+    {
+      "name": "terminal",
+      "key": "ctrl+shift+t",
+      "cmd": "$SHELL",
+      "toggle": true
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+# Additions for .gitignore — verification harness
+#
+# Appended by /verify-harness scaffold. Split into: (1) harness contract (do NOT ignore),
+# (2) per-task ephemera (DO ignore), (3) tool outputs specific to the chosen stack.
+#
+# Rule of thumb: anything under .agents/verification/ that is regenerable from source
+# at any SHA is ignored. Anything that defines the harness contract (methodology,
+# config, schema) is committed.
+
+# ---- Per-task working state (ephemeral) ----
+# Rebuildable from the criteria + commands at any SHA. Not admissible as evidence
+# unless bound to the current HEAD, so no reason to persist across commits.
+.agents/verification/runs/
+.agents/verification/evidence/
+.agents/verification/receipts/
+
+# Some receipts may be temporarily committed for post-mortems; if so, add explicit
+# !overrides here (kept alongside a comment naming the incident):
+# !.agents/verification/receipts/POSTMORTEM-2026-01-14.json
+
+# ---- Tool outputs (regenerable) ----
+# Coverage
+coverage/
+coverage.xml
+lcov.info
+cover.out
+*.gcov
+.nyc_output/
+htmlcov/
+
+# Mutation reports
+reports/mutation/
+mutants.out/
+stryker-tmp/
+.mutants-tmp/
+
+# Playwright / visual
+test-results/
+playwright-report/
+playwright/.cache/
+!**/tests/__screenshots__/**       # keep committed baselines
+
+# Fuzz artifacts (crashes go under fuzz corpora — those stay committed)
+fuzz-output/
+fuzz-run-*.log
+
+# Docs sites
+site/                              # mkdocs default
+build/                             # docusaurus / astro / hugo (adjust per stack)
+.docusaurus/
+.astro/
+public/                            # only if generated; keep if source-controlled
+
+# Infra artifacts
+tfplan
+tfplan.json
+.terraform/
+crds/                              # if generated
+
+# Ephemeral logs the harness helper produces
+.agents/verification/*.log

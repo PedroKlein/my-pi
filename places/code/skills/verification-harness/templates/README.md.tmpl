@@ -1,0 +1,54 @@
+# Verification harness
+
+This directory is the repo-local contract for quality gates, accepted verification methods, and waivers.
+
+## Chosen methods
+
+See [`methods.md`](methods.md) for the adopted method table and [`commands.md`](commands.md) for exact runnable commands.
+
+Stack classification: `{{STACK}}`
+Risk class: `{{RISK_CLASS}}`
+
+## Waivers
+
+Declined methods are explicit decisions, not omissions. Each waiver must include method, reason, date, owner, and revisit trigger.
+
+| Method | Reason declined | Date | Owner | Revisit trigger |
+|---|---|---|---|---|
+{{WAIVER_ROWS}}
+
+If there are no waivers, write one row: `| None | N/A | YYYY-MM-DD | N/A | N/A |`.
+
+## Evidence policy
+
+Committed:
+
+- `methods.md`
+- `commands.md`
+- `counter-metrics.md`
+- `acceptance.schema.json`
+- this README
+
+Ignored and regenerated per task:
+
+- `runs/`
+- `evidence/`
+- `receipts/`
+
+A final receipt is admissible only when:
+
+1. `git_clean` is true.
+2. `git_sha` equals current `git rev-parse HEAD`.
+3. Every criterion has `status: "pass"`.
+4. Every criterion has `counter_metric_holds: true` from a separate `counter_metric_command`.
+5. The receipt has a `provenance` block. Default provenance is SHA binding only, not cryptographic attestation.
+
+## Required receipts manifest (optional)
+
+If this repo wants CI to require named receipts, create:
+
+```text
+.agents/verification/required-receipts.txt
+```
+
+with one task id per line, without `.json`. CI will fail if any listed receipt is missing. Leave this file absent when receipts are local-only review artifacts.

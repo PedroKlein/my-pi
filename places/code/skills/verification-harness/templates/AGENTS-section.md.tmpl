@@ -1,0 +1,79 @@
+<!--
+  AGENTS.md section template — "Verification & Quality"
+  Copied into a target repo's AGENTS.md by /verify-harness scaffold.
+  Placeholders: {{STACK}} {{TEST_COMMAND}} {{LINT_COMMAND}} {{FORMAT_COMMAND}} {{TYPECHECK_COMMAND}} {{COVERAGE_COMMAND}} {{POLICY_COMMAND}} {{WAIVED_METHODS}}
+  Omit any command line whose placeholder is N/A. Target size: ≤ 80 lines.
+-->
+
+## Verification & Quality
+
+Every non-trivial change carries evidence. This section defines the gates and where evidence lives.
+
+### Commands (canonical, run before claiming done)
+
+```sh
+{{FORMAT_COMMAND}}
+{{TYPECHECK_COMMAND}}
+{{LINT_COMMAND}}
+{{TEST_COMMAND}}
+{{COVERAGE_COMMAND}}
+{{POLICY_COMMAND}}
+```
+
+Full method catalog and per-gate counter-metrics: `.agents/verification/methods.md`.
+All commands, exit codes, and expected artifacts: `.agents/verification/commands.md`.
+
+### Boundaries — three tiers
+
+**Always do**
+- Run the commands above before opening a PR and before claiming a task done
+- Record the git SHA the evidence was generated against in every receipt
+- Add a bug-bound regression test for every bug fix (test fails on the pre-fix commit, passes on the fix; both committed together)
+- When a metric is claimed passed, also run its `counter_metric_command` (see `.agents/verification/methods.md`)
+
+**Ask first**
+- Adding a new dependency (any language) — has a lighter alternative already in the tree?
+- Disabling a lint / skipping a test / adding `@ts-ignore`, `//nolint`, `#[allow]`, `# noqa` — needs a linked issue and an expiry
+- Refreshing snapshots or golden files — human diff review required, never auto-accept in CI
+- Widening a numeric or exit-code tolerance — needs a written reason in the PR body
+
+**Never do**
+- Ship evidence generated against a stale SHA (`git status` must be clean and `git rev-parse HEAD` must match the receipt)
+- Modify a test in the same commit as the production code it exercises without saying so explicitly in the PR
+- Retry a flaky test until it passes and call it evidence (`pass^k`, not `pass@k`)
+- Add a broad `try/catch` / `except:` / `recover()` that swallows an error
+- Remove a fallback path, retry, or safety net without finding the commit that added it and confirming its reason is stale
+
+### Evidence
+
+Per-task evidence lives under `.agents/verification/`:
+
+| Path | Contents | Committed? |
+|---|---|---|
+| `.agents/verification/methods.md` | Chosen methods and counter-metric pairings | Yes |
+| `.agents/verification/commands.md` | Exact commands with flags | Yes |
+| `.agents/verification/acceptance.schema.json` | JSON schema for receipts | Yes |
+| `.agents/verification/README.md` | Waivers and rationale | Yes |
+| `.agents/verification/runs/` | Per-task working state | No (gitignored) |
+| `.agents/verification/evidence/` | Screenshots, logs, transcripts | No (gitignored) |
+| `.agents/verification/receipts/` | Per-task acceptance receipts | No (gitignored) |
+
+Each receipt records:
+- The acceptance criterion it verifies
+- The exact verify command and its stdout/stderr
+- The exact counter-metric command and its stdout/stderr
+- The git SHA at generation time (`git rev-parse HEAD`)
+- Whether the working tree was clean (`git status --porcelain` empty)
+- Whether `counter_metric_holds` is true
+
+Stale receipt = drift = invalid. Regenerate on the current HEAD or mark the receipt provisional.
+
+Threat model: this is **not cryptographic attestation**. SHA binding prevents stale-evidence confusion;
+it does not prove a trusted party ran the command. For release or cross-org gates, require signed
+commits, signed receipts, or an external CI/artifact attestation and record it in receipt `provenance`.
+
+### Waivers
+
+Declined methods and the reason they were declined are recorded in `.agents/verification/README.md`.
+Stack: {{STACK}}. Currently waived: {{WAIVED_METHODS}}. Reintroduce a waived method by editing that file
+and adding the corresponding command above.

@@ -1,0 +1,197 @@
+---
+name: verification-harness
+description: >
+  Portable verification methodology for this repo. Use before opening a PR, before
+  claiming a task done, or when adding a new feature. Enforces a PLAN → EVIDENCE → RESULT
+  protocol so a fresh reviewer can independently confirm the work. Do NOT use to author
+  new features unaided (write the feature first, then run this) or to review someone
+  else's PR (that is a different task).
+---
+
+# Verification Harness — this repo
+
+This skill defines how work is proven in this repository. It is portable — nothing
+here is tied to a specific agent runtime.
+
+## The three-part protocol
+
+Every non-trivial change goes through three artifacts:
+
+1. **VERIFICATION PLAN** — written before implementation. Lists atomic, machine-checkable acceptance criteria, each with its counter-metric.
+2. **EVIDENCE** — produced during / after implementation. One or more artifacts per criterion, each bound to a specific git SHA.
+3. **VERIFICATION RESULT** — a receipt (JSON, matching `.agents/verification/acceptance.schema.json`) that maps each criterion to its evidence and pass / fail verdict.
+
+A criterion has three fields: what an observer sees (the behavior), how to check it (the command or inspection), and what would defeat the check (the counter-metric).
+
+## Where things live
+
+| Path | Contents | Committed |
+|---|---|---|
+| `.agents/verification/methods.md` | Selected methods and per-gate counter-metric pairings | Yes |
+| `.agents/verification/commands.md` | Exact runnable commands with flags | Yes |
+| `.agents/verification/acceptance.schema.json` | JSON schema receipts must satisfy | Yes |
+| `.agents/verification/README.md` | Waived methods and rationale | Yes |
+| `.agents/verification/runs/<task-id>/` | Per-task working state | No (gitignored) |
+| `.agents/verification/evidence/<task-id>/` | Screenshots, logs, transcripts | No (gitignored) |
+| `.agents/verification/receipts/<task-id>.json` | Per-task acceptance receipt | No (gitignored) |
+
+Rationale for the split: the *harness* (methodology, config, schema) is durable and
+belongs in git. Per-task *evidence* is ephemeral and rebuildable from source at any
+SHA; keeping it in git bloats history without adding trust — trust comes from re-running
+the commands, not from archiving old outputs.
+
+## Threat model and provenance limits
+
+A SHA-bound receipt is **non-cryptographic provenance**. It answers: "Was this evidence
+claimed against this commit, and is it stale relative to the commit being reviewed?"
+It does **not** answer: "Did a trusted party really run this command?" or "Could this
+receipt have been forged by someone who can edit files?"
+
+Use SHA binding for same-repo, same-trust-boundary work: it prevents the common failure
+where an agent presents evidence from an older commit as if it proves current code.
+
+Do **not** treat SHA binding as tamper-proof. For untrusted contributors, regulated
+work, release gates, or cross-org handoff, add one of these optional attestations:
+
+- **Signed commit** — require `git verify-commit HEAD` (GPG/SSH/Sigstore depending on repo policy) and set `provenance.commit_signature_verified = true`.
+- **Signed receipt** — sign `.agents/verification/receipts/<task-id>.json` with a trusted key; store a detached `.sig` path in `provenance.signature_path`.
+- **External attestation** — link to a timestamped CI run, artifact attestation, or transparency-log entry in `provenance.attestation_uri`.
+
+The default `write-receipt.sh` emits `provenance.kind = "sha-binding"` and
+`provenance.cryptographic = false`. That is honest and sufficient for local agent
+workflow, but it is not a cryptographic attestation.
+
+## VERIFICATION PLAN — writing acceptance criteria
+
+Before writing code, write the criteria. Each criterion is one line, in the pattern:
+
+    AC-<n>: <observable behavior>. Verify: <exact command or inspection>. Counter: <counter-metric>.
+
+Good:
+- `AC-1: POST /orders with a valid body returns 201 and creates one row in orders. Verify: curl transcript in evidence/AC-1-curl.log and SELECT COUNT(*) FROM orders returns +1. Counter: no test was modified in the same commit as internal/orders/handler.go.`
+- `AC-2: The Save button is visible and enabled after typing a valid name. Verify: playwright test 'save-button-enabled'. Counter: assertion targets ARIA role and accessible name, not CSS class.`
+- `AC-3: On invalid JSON, POST /orders returns 400 with error.code = "invalid_json". Verify: same as AC-1 with body {"broken", checking status and error.code. Counter: negative test written before the validation code (fails on pre-fix commit).`
+
+Bad:
+- `AC-1: The API works.` — not observable, not machine-checkable, no counter.
+- `AC-2: All tests pass.` — a lever, not a gate. Every PR can make this true by skipping tests.
+- `AC-3: Well-tested.` — soft criterion with no anchor.
+
+Rule: **if you cannot write the exact verify command, the criterion is not ready.**
+Rewrite until you can.
+
+## EVIDENCE — what counts
+
+| Work type | Evidence that counts |
+|---|---|
+| Code change | Test output showing the assertion (not just "N tests passed") plus a diff of the test if it is new |
+| API change | Request / response transcript with expected status and body |
+| UI change | Screenshot of the rendered state at a named URL, plus the accessibility snapshot |
+| Data-mutating change | Before / after state snapshot (row count, key contents, or diff) |
+| Config / infra change | Before / after diff of the effective state (`kubectl diff`, `terraform plan`, or equivalent) |
+| Refactor | Existing tests pass on the new implementation, and no test file was modified |
+| Bug fix | Regression test that fails on the pre-fix commit and passes on the fix, both committed together |
+| Docs change | Diff shows content improvement, not reformatting; readability and link check both green |
+| Performance | Benchmark before / after with statistical significance (p < 0.05), representative fixture |
+
+Rule: **screenshots of code are not evidence of behavior**. A screenshot of your editor is proof only that you typed something. Evidence is a rendered state, a passing test, a produced artifact.
+
+## VERIFICATION RESULT — the receipt
+
+After running the plan, produce `.agents/verification/receipts/<task-id>.json` matching
+`.agents/verification/acceptance.schema.json`. At minimum:
+
+```json
+{
+  "task_id": "<slug>",
+  "generated_at": "2026-01-15T14:32:00Z",
+  "git_sha": "<full 40-char SHA of HEAD>",
+  "git_clean": true,
+  "provenance": {
+    "kind": "sha-binding",
+    "cryptographic": false,
+    "commit_signature_verified": false,
+    "verification_command": "git rev-parse HEAD && git status --porcelain && jq -e ..."
+  },
+  "criteria": [
+    {
+      "id": "AC-1",
+      "description": "...",
+      "verify_command": "...",
+      "counter_metric": "...",
+      "counter_metric_command": "...",
+      "evidence_paths": ["evidence/AC-1.verify.log", "evidence/AC-1.counter.log"],
+      "evidence_type": "test",
+      "counter_metric_holds": true,
+      "counter_evidence_path": "evidence/AC-1.counter.log",
+      "status": "pass",
+      "verified_at": "2026-01-15T14:31:45Z",
+      "verified_against_sha": "<same as git_sha, or the SHA at time of run>"
+    }
+  ]
+}
+```
+
+Rules:
+- If `git_clean` is false, the receipt is `provisional` — not admissible as final evidence.
+- If `git_sha` at read time differs from `verified_against_sha`, the receipt is stale — regenerate.
+- If `provenance.cryptographic` is false, the receipt is **not** tamper-proof; it is local provenance only.
+- Every passing criterion must have `counter_metric_holds: true`, produced by running `counter_metric_command`.
+- Every criterion needs at least one entry in `evidence_paths`. Empty `evidence_paths` = FAIL.
+- `status: "skipped"` is only valid with a reason recorded in `.agents/verification/README.md` under waivers.
+
+## Counter-metric enforcement
+
+Every acceptance criterion states its counter-metric **and an executable counter command**.
+The receipt must show the counter also holds. A gate without a checked counter is a lever;
+do not accept it.
+
+Canonical pairs used across this repo:
+
+| Primary | Counter |
+|---|---|
+| Line coverage % | Mutation score on the same module |
+| Tests pass | No test file modified in the same commit as the production file it tests |
+| Style / lint clean | Cyclomatic complexity per function within budget |
+| Perf benchmark green | Fixture is representative of production data |
+| CI is green | An independent reviewer with fresh context concurred |
+| Typecheck clean | No new escape-hatch (`any`, `unwrap()`, `interface{}`, `# type: ignore`) |
+| Docs updated | Docs answer a new-reader question, not restate the diff |
+
+See `.agents/verification/methods.md` for the full list adopted in this repo.
+
+## Anti-gaming — six checks before you claim done
+
+Before writing the receipt, walk through:
+
+1. Did I modify a test in the same commit as the code it tests?
+2. Did I loosen any assertion (equality → range, exact → containment, etc.)?
+3. Did I skip / disable / xfail / `.only` a test?
+4. Did I add a broad `try/catch` / `except:` / `recover()` that swallows an error?
+5. Did I remove a fallback, retry, or safety path without confirming its reason is stale?
+6. Did any counter-metric drop while its primary metric rose?
+
+Any `yes` is a `[blocker]` unless the counter-metric still holds and you name it in
+the PR body.
+
+## Waivers
+
+If a proposed method is declined for this repo, record it under
+`.agents/verification/README.md` with:
+
+- Method name (from `.agents/verification/methods.md`)
+- Reason declined (e.g., "too slow for repo size", "not applicable — no UI", "policy X")
+- Date of decision
+- When to revisit (event or date; "never" is acceptable with an explicit reason)
+
+Silent absence of a method is worse than declared absence. A future contributor
+must be able to tell "we considered this and said no" from "we forgot".
+
+## What NOT to do
+
+- Do not claim done without a receipt for every acceptance criterion.
+- Do not accept a green result on a stale SHA. Regenerate on the current HEAD.
+- Do not weaken a criterion after a failed verification. Fix the work, not the contract.
+- Do not treat retry-passed as passed. Deterministic pass is the only pass.
+- Do not add a method that has no counter-metric.
+- Do not archive receipts to git. They are ephemeral by design — history is preserved by re-running the commands, not by keeping old outputs.
