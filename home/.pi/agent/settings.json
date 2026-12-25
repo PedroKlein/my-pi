@@ -112,6 +112,7 @@
   },
   "skills": [
     "~/Dev/github.com/PedroKlein/my-pi/main/places/code/skills",
-    "~/dotfiles/places/sap/skills"
+    "~/dotfiles/places/sap/skills",
+    "~/dotfiles/places/sap/concur/skills"
   ]
 }

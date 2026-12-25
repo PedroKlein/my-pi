@@ -26,11 +26,11 @@ My public [Pi](https://pi.dev) configuration, for both the pi CLI and Pi Roam. M
 | `places/code` | Any programming. My coding and git rules in `instructions.md`, my coding skills in `skills/`, Claude Opus 5.5 at medium thinking, the Playwright MCP server |
 | `places/quick` | Short answers, Claude Haiku 5.5 at low thinking; skills, AGENTS.md files and prompt templates off |
 
-My SAP profile lives in my dotfiles and is imported inside Code: Code › SAP › (later) Concur, each level adding only its own instructions, skills and MCP servers. Workstreams go under the deepest profile they need.
+My work profiles live in my dotfiles and are imported inside Code: Code › SAP › Concur, each level adding only its own instructions, skills and MCP servers. The CLI has no places, so `settings.json` lists every level's `skills` folder. Workstreams go under the deepest profile they need.
 
 A place's folder holds:
 
-- `place.json`: its `id` (an import again updates the place instead of making a new one), `kind` (`profile` or `workstream`), `name`, `repos` (a workstream's, as `host/owner/repo`), `model` (`model`, `thinking`, optional `provider` name), `mcp` servers (`url`, or `command` with `args`), and the `skills`, `agentsFiles` and `templates` switches. No secrets: sign-ins happen in Pi Roam.
+- `place.json`: its `id` (an import again updates the place instead of making a new one), `kind` (`profile` or `workstream`), `name`, `repos` (a workstream's, as `host/owner/repo`), `model` (`model`, `thinking`, optional `provider` name), `mcp` servers (`url`, or `command` with `args`), the `skills`, `agentsFiles` and `templates` switches, and `tools`: agent tool switches by tools namespace (`"pi__tools__coding": { "bash": false }`). No secrets: sign-ins happen in Pi Roam.
 - `instructions.md`: text for the prompt of every session below the place.
 - `skills/<name>/SKILL.md`: skills offered to those sessions.
 - `memory.md` (workstreams, optional): taken as the workstream's memory when it has none yet.
