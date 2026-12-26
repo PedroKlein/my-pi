@@ -42,9 +42,11 @@ The installer clones the companion repos with `repos` under `${REPOS_ROOT:-~/Dev
 | my-pi `places/code` | `code` | coding rules, coding skills |
 | my-pi `places/quick` | `quick` | Haiku, skills/AGENTS.md/templates off |
 | dotfiles `places/sap` | `code.sap` | imported inside Code; sap-jira and knowledge-sap MCP; skills `sap-cam`, `sap-jira` |
+| dotfiles `places/sap/northstar` | `code.sap.northstar` | workstream inside SAP; `v1/` (`code.sap.northstar.v1`) inside it |
 | dotfiles `places/sap/concur` | `code.sap.concur` | inside SAP; skills `brew`, `ccps-sre-opi`, `opi-exception` |
+| dotfiles `places/sap/concur/cmk` | `code.sap.concur.cmk` | CMK/CSK workstream; `kms/`, `tenant-registry/`, `infra/` inside it |
 
-`place.json` keys: `id`, `kind` (`profile`/`workstream`), `name`, `repos` (`host/owner/repo`), `model` (`model`, `thinking`, optional `provider`), `mcp` (`url`, or `command` + `args`), `skills`, `agentsFiles`, `templates` switches, `tools` (switches by namespace). Workstreams may add `memory.md`. Full schema: `~/Dev/github.com/PedroKlein/pi-roam-plugins/main/plugins/places/README.md`.
+`place.json` keys: `id`, `kind` (`profile`/`workstream`), `name`, `repos` (`host/owner/repo`), `model` (`model`, `thinking`, optional `provider`), `mcp` (`url`, or `command` + `args`), `skills`, `agentsFiles`, `templates` switches, `tools` (switches by namespace). `workstreams` (a workstream's: other workstreams to read, by `place.json` id). Workstreams may add `memory.md`. Full schema: `~/Dev/github.com/PedroKlein/pi-roam-plugins/main/plugins/places/README.md`.
 
 Import needs Editor at Global; it imports the folder and every subfolder with a `place.json` as places inside it, and answers `{ made, updated, problems }` — check `problems` is empty. Import SAP into the Code place's workspace (`parent`), not at Global.
 
