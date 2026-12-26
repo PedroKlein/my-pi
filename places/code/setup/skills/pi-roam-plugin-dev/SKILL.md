@@ -76,7 +76,7 @@ Run every step from the repo root, in one shell (the `source` must precede the n
    `kind: "replaced"` gives no record: check the Plugins page.
    A changed `package.json` (version, exports) shows "needs install" until the Apply that takes it. `plugin check`
    wants its version and `plugin.json`'s equal, and a `CHANGELOG.md` heading for it, so change all three together. New
-   dependencies need `npm install` before the Apply. On Roam 1.11 the plugin stays on "needs install" whatever you
+   dependencies need `npm install` before the Apply. Before Roam 1.12 the plugin stays on "needs install" whatever you
    apply: update Pi, or `pi__control__plugins__remove` then `__install` the folder (data stays).
    Apply builds every changed plugin of every source in Pedro's own running Pi (the `~/Dev/pi-roam-demos/*` folders
    too), so a half-finished edit elsewhere ships with yours: check `pi__control__plugins__list` states first if

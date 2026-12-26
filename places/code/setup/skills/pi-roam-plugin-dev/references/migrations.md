@@ -48,7 +48,9 @@ const ToolSwitches = placesPlugin.thingValue(ToolsKind, "switches", {
 });
 ```
 
-Note the shape: an `unknown` old value, guarded, never throwing. `plugins/browser/server.ts` did the same for its `tab`
-switch (version 2). Two gaps not to copy: none of these migrations has an old-store test (no plugin's `test/` opens an
-older store), and both plugins raised only the value's version, not the kind's. The next migration adds the first
-old-store test.
+Note the shape: an `unknown` old value, guarded, never throwing. `plugins/browser/server.ts` does the same. Raise the
+kind's own version in `contract.ts` with it (`{ ...toolSwitches(…), version: 2 }`): stored switches survive without it,
+but holders on the old code then wait for a reload under a version that says why.
+
+The old-store test to copy is `plugins/places/test/switches.test.ts`: it runs a small version 1 server under the plugin's
+name, turns a switch off, stops it, and starts today's plugin on the same data folder.
