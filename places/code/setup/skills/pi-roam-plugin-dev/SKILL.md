@@ -70,9 +70,22 @@ Test in something throwaway, then delete it; Pedro's real places and data stay u
 - Clean up: `pi__things__workspace__remove({ workspace })` on the throwaway place (removes everything in it). Done when
   `pi__things__workspace__workspaces` lists none of your `tmp-` places.
 
-## See it: the lab Pi
+## See it
 
-To look at a page or click through it, use a lab Pi: a second Pi in its own folder with only this repo's plugins.
+First choice, no window and repeatable: a **browser test**. `openPage({ plugins: [ROOT], as: owner, viewport: DESKTOP })`
+(`/v1/testing`) starts a fresh test server with the plugin and a headless Chromium signed in as its owner; drive it
+with `browser.open/click/wait/evaluate`, save `browser.screenshot(join(SHOTS, "<name>.png"))` and open the PNG from
+`/tmp/pi-roam-shots/` with the read tool. A failed wait saves a screenshot there too. Example:
+`plugins/places/test/look.test.ts` (Global's things show in the coding app after a click on
+`button[aria-label="Show all things"]`). `npm test` runs them when `CHROMIUM_BIN` is set (`scripts/env.sh` finds
+Playwright's headless shell) and skips them otherwise. End each case with `browser.errors` and `page.server.errors`
+empty.
+
+An agent end to end, no real model: `testHarness` (a session's worker on a faux model, `h.respond` scripts its tool
+calls; `plugins/places/test/tools.test.ts`) or `testModelProvider` on a `testServer` (`pi:recipes`, "I want to test
+against a real server, with a model"). Read `pi:testing` before writing one.
+
+To look around by hand instead, use a **lab Pi**: a second Pi in its own folder with only this repo's plugins.
 Never sign the browser in to Pedro's own Pi (port 8799): it would act as its owner, and a bad apply there cuts off
 your own session.
 
