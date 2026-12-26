@@ -23,7 +23,7 @@
     "npm:pi-token-burden",
     "npm:pi-agent-browser-native",
     "npm:@dietrichgebert/ponytail",
-    "~/.pi/private-packages/custom-provider"
+    "~/Dev/github.com/PedroKlein/pi-aicore-provider/main"
   ],
   "defaultThinkingLevel": "high",
   "defaultTools": [
