@@ -1,6 +1,6 @@
 ---
 name: pi-roam-plugin-dev
-description: Develop, verify, apply and live-test Pedro's Pi Roam plugins in ~/Dev/github.com/PedroKlein/pi-roam-plugins/main (pedroklein.* plugins such as pedroklein.places, "Profiles and Workstreams"). Covers the dev loop (npm run setup, source scripts/env.sh, npm run verify), loading a change into the running Pi with pi__control__plugins__apply, where Roam's API source and built-in plugins live, testing in a throwaway place or session, and version bumps with migrations for stored tables and values. Use when adding or changing a plugin there, fixing a failing verify or apply, bumping a stored schema, or when the user mentions pi-roam-plugins, a pedroklein plugin, places plugin, Apply, plugin check, or a Roam migration. Do NOT use for pi CLI extensions (pi-extensions repo), the pi CLI's custom provider, or configuring places through place.json (that is using the places plugin, not developing it).
+description: Develop, verify, apply and live-test Pedro's Pi Roam plugins in ~/Dev/github.com/PedroKlein/pi-roam-plugins/main (pedroklein.* plugins such as pedroklein.places, "Profiles and Workstreams"). Covers the dev loop (npm run setup, source scripts/env.sh, npm run verify), loading a change into the running Pi with pi__control__plugins__apply, where Roam's API source and built-in plugins live, testing in a throwaway place or session, seeing a page in a lab Pi (scripts/lab.sh) with Playwright screenshots, and version bumps with migrations for stored tables and values. Use when adding or changing a plugin there, fixing a failing verify or apply, bumping a stored schema, or when the user mentions pi-roam-plugins, a pedroklein plugin, places plugin, Apply, plugin check, a Roam migration, a lab Pi, or how a page looks. Do NOT use for pi CLI extensions (pi-extensions repo), the pi CLI's custom provider, or configuring places through place.json (that is using the places plugin, not developing it).
 ---
 
 # Pi Roam plugin development
@@ -69,6 +69,28 @@ Test in something throwaway, then delete it; Pedro's real places and data stay u
   main to do it. A refused send says why (usually a `replies`-only inbox on a Private session: make it `shared: true`). The agent sees your plugin's prompt sections and tools; its answer is the evidence.
 - Clean up: `pi__things__workspace__remove({ workspace })` on the throwaway place (removes everything in it). Done when
   `pi__things__workspace__workspaces` lists none of your `tmp-` places.
+
+## See it: the lab Pi
+
+To look at a page or click through it, use a lab Pi: a second Pi in its own folder with only this repo's plugins.
+Never sign the browser in to Pedro's own Pi (port 8799): it would act as its owner, and a bad apply there cuts off
+your own session.
+
+1. `scripts/lab.sh up`: starts it (`/tmp/pi-lab`, port 8800), installs `plugins/*`, prints an owner sign-in link.
+2. Open the link with `mcp__playwright__browser_navigate`. Home is onboarding; go to
+   `http://127.0.0.1:8800/?app=pi.coding.app`: its sidebar lists Global's things (a plugin's tool things sit under
+   "Agent tools").
+3. Find things with `browser_snapshot` and click them by ref (`browser_click({ target: ref, element })`). Avoid
+   `browser_run_code_unsafe`: it times out at 30 s.
+4. Screenshot to an absolute path in `~/.playwright-mcp/` (`browser_take_screenshot({ type: "png", scale: "css",
+   filename })`; `/tmp` is refused, a relative name lands in `~`), then open the PNG with the read tool to see it.
+   Check `browser_console_messages({ level: "error" })` too.
+5. After an edit: `scripts/lab.sh apply` (not `pi__control__plugins__apply`, which applies to Pedro's Pi), reload,
+   look again.
+6. `scripts/lab.sh down` when done. `scripts/lab.sh link` prints a new sign-in link.
+
+The lab Pi has no model provider, so its sessions' agents don't run: test agent behavior in a throwaway place of the
+real Pi (above). Screenshots count as evidence for `AGENTS.md` "Done means evidence".
 
 ## Stored data: version and migrate
 
