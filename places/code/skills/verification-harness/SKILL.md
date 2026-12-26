@@ -1,18 +1,6 @@
 ---
 name: verification-harness
-description: >
-  Set up or upgrade an agent-friendly quality and verification environment in any repo —
-  greenfield or brownfield, code or docs or infra. Produces a portable, agent-agnostic
-  harness (AGENTS.md section + `.agents/skills/verification-harness/` + `.agents/verification/`)
-  that lets any agent (Claude Code, Cursor, Codex, Pi, plain shell) build features and prove
-  their work with excellent assertions. Use when: setting up verification in a fresh repo,
-  auditing an existing test harness, adding quality gates, designing a proof-of-work
-  environment for AI-assisted development, or /verify-harness is invoked. Triggers on:
-  "set up verification", "audit test harness", "quality environment", "proof-of-work
-  harness", "add mutation testing", "add visual regression", "acceptance criteria
-  environment", "make this repo agent-friendly", "gate for agent PRs", "how do agents prove
-  work here". Do NOT use to author features (use tdd or proof-of-work); do NOT use to
-  verify a specific piece of work (use verify).
+description: "Set up or audit a repo's agent-friendly verification harness (an AGENTS.md section, .agents/skills/verification-harness/, .agents/verification/) so any agent can prove its work. Use for set up verification, audit a test harness, add quality gates, mutation or visual regression testing, or make a repo agent-friendly. Do NOT use to build features (tdd, proof-of-work) or to verify one piece of work (verify)."
 ---
 
 # Verification Harness Skill

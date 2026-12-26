@@ -1,13 +1,6 @@
 ---
 name: rebase
-description: >
-  Rebase the current feature branch onto the latest master and force-push. Use when the user says
-  "rebase", "sync with master", "update branch", "force-push", "/rebase", or is working in a
-  worktree and needs to sync a branch. Handles conflict resolution with project-specific patterns,
-  verifies clean working tree before starting, and uses --force-with-lease for safe push. Covers
-  edge cases: force-with-lease rejection, empty commits, diverged upstream, stash-pop conflicts,
-  worktree stale-ref. Do NOT use for merging branches, cherry-picking individual commits, or
-  squashing a branch's commits before a PR (those need different commands).
+description: "Rebase the current feature branch onto the latest master and push with --force-with-lease, checking for a clean tree first and resolving conflicts with the project's patterns. Use for rebase, sync with master, update branch, /rebase, or syncing a worktree's branch. Do NOT use for merges, cherry-picks or squashing before a PR."
 ---
 
 # Rebase

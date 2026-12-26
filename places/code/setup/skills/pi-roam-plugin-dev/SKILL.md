@@ -1,6 +1,6 @@
 ---
 name: pi-roam-plugin-dev
-description: Develop, verify, apply and live-test Pedro's Pi Roam plugins in ~/Dev/github.com/PedroKlein/pi-roam-plugins/main (pedroklein.* plugins such as pedroklein.places, "Profiles and Workstreams"). Covers the dev loop (npm run setup, source scripts/env.sh, npm run verify), loading a change into the running Pi with pi__control__plugins__apply, where Roam's API source and built-in plugins live, testing in a throwaway place or session, seeing a page in a lab Pi (scripts/lab.sh) with Playwright screenshots, and version bumps with migrations for stored tables and values. Use when adding or changing a plugin there, fixing a failing verify or apply, bumping a stored schema, or when the user mentions pi-roam-plugins, a pedroklein plugin, places plugin, Apply, plugin check, a Roam migration, a lab Pi, or how a page looks. Do NOT use for pi CLI extensions (pi-extensions repo), the pi CLI's custom provider, or configuring places through place.json (that is using the places plugin, not developing it).
+description: "Develop, verify, apply and live-test Pedro's Pi Roam plugins in ~/Dev/github.com/PedroKlein/pi-roam-plugins/main (pedroklein.* such as places, browser, annotate): npm run setup and verify, applying to the running Pi, lab Pis and screenshots, version bumps and migrations. Use when changing one of these plugins, for a failing verify or apply, or a Roam migration. Do NOT use for pi CLI extensions or for configuring places through place.json."
 ---
 
 # Pi Roam plugin development

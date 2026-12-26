@@ -1,6 +1,6 @@
 ---
 name: dotfiles-setup
-description: Change Pedro's machine setup across his private ~/dotfiles and public my-pi repos — decide where a file, skill, Pi setting, Claude link or Roam place belongs, restow it with GNU Stow, keep packages/ownership.tsv and the Stow fixture in sync, import places into Pi Roam, and verify. Use when adding, moving or removing a skill (everywhere, coding, SAP, Concur), editing Pi CLI settings, prompts or APPEND_SYSTEM, linking skills for Claude Code, adding a stow package, changing place.json, or when scripts/test-stow.sh or a dangling ~ symlink fails. Triggers: dotfiles, my-pi, stow, restow, ownership.tsv, skills folder, place.json, import place, setup. Do NOT use for implementing Go CLIs (tools repo), pi CLI extensions (pi-extensions), Roam plugins (pi-roam-plugins) or the AI Core provider; those repos own their code, this skill only owns where their config lives.
+description: "Decide where a piece of Pedro's setup belongs across ~/dotfiles (private) and my-pi (public): skills, Pi settings, prompts, Claude links, Stow packages, place.json and Roam places; restow, keep ownership.tsv and the Stow fixture in sync, import places, verify. Use for dotfiles, my-pi, stow, adding or moving a skill, place.json, import place, or a dangling ~ symlink. Do NOT use for the code of the Go CLIs, pi extensions, Roam plugins or the AI Core provider."
 ---
 
 # Dotfiles setup

@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick. Use when the user wants an architectural pass over an area, mentions "ball of mud", "spaghetti code", "hard to test", "too many small modules", "codebase feels off", "improve architecture", "find refactors", "architectural friction". Runs a scout subagent, produces a beautiful HTML report of candidates ranked by strength, and drives a grilling loop on the one the user picks. Do NOT use for a single specific refactor already decided (that's implementation work); do NOT use for interface exploration on a chosen candidate (that's design-an-interface); do NOT use for bug root-cause analysis (that's diagnose).
+description: "Scan a codebase for deepening opportunities, show them ranked in an HTML report, then grill through the one picked. Use for an architectural pass over an area: ball of mud, hard to test, too many small modules, find refactors, improve architecture. Do NOT use for a refactor already decided, interface design for a chosen candidate (design-an-interface), or a bug's root cause (diagnose)."
 ---
 
 # Improve Codebase Architecture
