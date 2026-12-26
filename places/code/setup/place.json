@@ -1,0 +1,22 @@
+{
+  "id": "code.setup",
+  "kind": "workstream",
+  "name": "My setup",
+  "repos": [
+    "github.com/PedroKlein/my-pi",
+    "github.com/PedroKlein/dotfiles",
+    "github.com/PedroKlein/pi-roam-plugins",
+    "github.com/PedroKlein/pi-extensions",
+    "github.com/PedroKlein/tools",
+    "github.com/PedroKlein/pi-aicore-provider"
+  ],
+  "connections": [
+    { "from": "github.com/PedroKlein/dotfiles", "kind": "depends-on", "to": "github.com/PedroKlein/my-pi", "note": "the installer clones my-pi and stows its home/ package; dotfiles' places/sap is imported inside my-pi's Code place" },
+    { "from": "github.com/PedroKlein/dotfiles", "kind": "depends-on", "to": "github.com/PedroKlein/tools", "note": "the installer builds and installs the Go CLIs (repos, q, pia, themes…)" },
+    { "from": "github.com/PedroKlein/dotfiles", "kind": "depends-on", "to": "github.com/PedroKlein/pi-aicore-provider", "note": "the installer clones it and links src/omp.ts as ~/.omp/agent/extensions/aicore-provider.ts" },
+    { "from": "github.com/PedroKlein/my-pi", "kind": "depends-on", "to": "github.com/PedroKlein/pi-aicore-provider", "note": "home/.pi/agent/settings.json loads the provider from the local worktree" },
+    { "from": "github.com/PedroKlein/my-pi", "kind": "depends-on", "to": "github.com/PedroKlein/pi-extensions", "note": "home/.pi/agent/settings.json loads its packages from the local worktree" },
+    { "from": "github.com/PedroKlein/my-pi", "kind": "depends-on", "to": "github.com/PedroKlein/pi-roam-plugins", "note": "places/ is read by the pedroklein.places plugin" },
+    { "from": "github.com/PedroKlein/pi-roam-plugins", "kind": "consumes", "to": "github.com/PedroKlein/tools", "note": "pedroklein.places runs the repos CLI (list, search, resolve, clone)" }
+  ]
+}
