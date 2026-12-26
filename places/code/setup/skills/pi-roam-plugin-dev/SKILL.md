@@ -85,25 +85,25 @@ An agent end to end, no real model: `testHarness` (a session's worker on a faux 
 calls; `plugins/places/test/tools.test.ts`) or `testModelProvider` on a `testServer` (`pi:recipes`, "I want to test
 against a real server, with a model"). Read `pi:testing` before writing one.
 
-To look around by hand instead, use a **lab Pi**: a second Pi in its own folder with only this repo's plugins.
-Never sign the browser in to Pedro's own Pi (port 8799): it would act as its owner, and a bad apply there cuts off
-your own session.
+To look around by hand instead, use a **lab Pi**: a second Pi in its own folder with only this repo's plugins and
+fake models, driven by `agent-browser` (headless; `agent-browser skills get core` before the first use). Never sign a
+browser in to Pedro's own Pi (port 8799): it would act as its owner, and a bad apply there cuts off your own session.
 
-1. `scripts/lab.sh up`: starts it (`/tmp/pi-lab`, port 8800), installs `plugins/*`, prints an owner sign-in link.
-2. Open the link with `mcp__playwright__browser_navigate`. Home is onboarding; go to
-   `http://127.0.0.1:8800/?app=pi.coding.app`: its sidebar lists Global's things (a plugin's tool things sit under
-   "Agent tools").
-3. Find things with `browser_snapshot` and click them by ref (`browser_click({ target: ref, element })`). Avoid
-   `browser_run_code_unsafe`: it times out at 30 s.
-4. Screenshot to an absolute path in `~/.playwright-mcp/` (`browser_take_screenshot({ type: "png", scale: "css",
-   filename })`; `/tmp` is refused, a relative name lands in `~`), then open the PNG with the read tool to see it.
-   Check `browser_console_messages({ level: "error" })` too.
-5. After an edit: `scripts/lab.sh apply` (not `pi__control__plugins__apply`, which applies to Pedro's Pi), reload,
+1. `PI_LAB=<your session's short name> scripts/lab.sh up`: starts `/tmp/pi-<name>` on a free port, installs
+   `plugins/*` and the fake model provider, prints an owner sign-in link. Use your own `PI_LAB` name: other agents run
+   lab Pis too, and `down` deletes the folder. Prefix every later `lab.sh` call with the same `PI_LAB`.
+2. Use your own browser session on every call (`agent-browser --session <name> …`). `open <link>`, then
+   `open http://127.0.0.1:<port>/?app=pi.coding.app` (home is onboarding; the port is in the link and in
+   `lab.sh status`). "Show all things" lists Global's things; a plugin's tool things sit under "Agent tools".
+3. `snapshot -i -c` for refs, `click @eN`, `fill @eN <text>`, `wait --text <text>`, `read` for the page's text.
+4. To run a session: the model picker, "Add a model provider", `lab.faux-model.faux`, then send a message. `faux-1`
+   answers "ok" to everything; a scripted agent is a `testHarness` test instead (above).
+5. `screenshot /tmp/pi-roam-shots/<name>.png`, then open the PNG with the read tool.
+6. After an edit: `scripts/lab.sh apply` (not `pi__control__plugins__apply`, which applies to Pedro's Pi), reload,
    look again.
-6. `scripts/lab.sh down` when done. `scripts/lab.sh link` prints a new sign-in link.
+7. Done: `agent-browser --session <name> close`, then `scripts/lab.sh down`.
 
-The lab Pi has no model provider, so its sessions' agents don't run: test agent behavior in a throwaway place of the
-real Pi (above). Screenshots count as evidence for `AGENTS.md` "Done means evidence".
+Screenshots count as evidence for `AGENTS.md` "Done means evidence".
 
 ## Stored data: version and migrate
 
