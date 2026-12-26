@@ -12,6 +12,7 @@ does it.
 | `json(...)` column | `t.json(name, json(schema, { version: n, migrate }))` inside `evolveTable` |
 | `<plugin>.document(...)`, `<plugin>.thingValue(...)` | higher `version` plus `migrate(old, from)` |
 | a kind's state, ticks, input | `KindV1.evolve(...)` and `accepts` for older holders in `thingServer` |
+| a tool switch added to `toolSwitches` | both the kind (`Kind.evolve`) and its value (`switchesValue`, with `migrate`): `pi:harness`, "A tool added later is a switch more" |
 | a `local`/`remote` contract | its wire `version` (or `evolve`); migrates nothing stored |
 
 Not a stored change: branded ids (`str<ThingId>()`), wire-schema patterns and bounds. A stored change: renaming a
@@ -29,13 +30,14 @@ column, a table, a document or a kind (a new name is new, empty storage; the dat
 
 ## How `pedroklein.places` did it
 
-`plugins/places/server.ts`, commit `e2c898f`: the tool switches thing value (a stored list of switches off) went to
-version 2 when `import` and `export` switches were added; `migrate` keeps only strings that are still known switches:
+`plugins/places/server.ts`: the tool switches thing value (a stored list of switches off) went to version 2 when
+`import` and `export` were added, and to version 3 with `reference`, `unreference`, `connect` and `disconnect`;
+`migrate` keeps only strings that are still known switches:
 
 ```ts
 const ToolSwitches = placesPlugin.thingValue(ToolsKind, "switches", {
 	...switchesValue(TOOL_SWITCHES),
-	version: 2,
+	version: 3,
 	migrate: (old) =>
 		Array.isArray(old)
 			? old.filter(
@@ -46,6 +48,7 @@ const ToolSwitches = placesPlugin.thingValue(ToolsKind, "switches", {
 });
 ```
 
-Note the shape: an `unknown` old value, guarded, never throwing. That change shipped **without** an old-store test
-(nothing in `plugins/places/test/` opens a version-1 store); add one with the next migration rather than copying that
-gap. Everything else in places (`src/store.ts` tables, `contract.ts` kinds) is still at version 1.
+Note the shape: an `unknown` old value, guarded, never throwing. `plugins/browser/server.ts` did the same for its `tab`
+switch (version 2). Two gaps not to copy: none of these migrations has an old-store test (no plugin's `test/` opens an
+older store), and both plugins raised only the value's version, not the kind's. The next migration adds the first
+old-store test.

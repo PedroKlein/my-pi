@@ -12,10 +12,12 @@ this skill adds what it leaves out: the environment, the live loop, and the trap
 Facts the repo doesn't spell out:
 
 - Plugins are `pedroklein.<name>` (maker in `plugins/<name>/plugin.ts`). License MIT.
-- **No CI.** `npm run verify` on this machine is the only gate; nothing else runs it.
-- `pedroklein.places` is already installed in this Pi as a folder source
-  (`dir:~/Dev/github.com/PedroKlein/pi-roam-plugins/main/plugins/places`), so an edit there is pending until applied.
-  A new plugin folder needs `pi__control__plugins__install({ source: "<absolute folder>" })` once.
+- **No CI.** `npm run verify` is the only gate; nothing else runs it. Without the Mac's Pi app (Linux, a cloud
+  container), set up with [`references/linux.md`](references/linux.md) first; steps 2 to 4 and the lab Pi then work there.
+- An installed plugin is a folder source (`dir:~/Dev/github.com/PedroKlein/pi-roam-plugins/main/plugins/<name>`), so an
+  edit there is pending until applied; `pi__control__plugins__list` says which are installed. A new plugin folder needs
+  `pi__control__plugins__install({ source: "<absolute folder>" })` once.
+- The tests need Pi Roam 1.12.0 or later (`/v1/testing/component`).
 
 ## Where Roam's truth lives
 
@@ -27,6 +29,26 @@ Facts the repo doesn't spell out:
   (`~/Library/Application Support/Pi/runtime/<hash>/pi-roam/node_modules/@earendil-works/pi-roam`). The hash changes with
   every Roam version: take it from your prompt each time. The repo's `node_modules/@earendil-works/pi-roam` is a copy
   made by `npm run setup` and may be from an older runtime.
+
+After Roam's docs, look at the plugin here that already does something close:
+
+| For | Copy from |
+| --- | --- |
+| asking a person without blocking the agent; a card and a chip under the composer | `plugins/ask` (`src/waiting.ts`, `web.tsx`) |
+| a model provider, failover, a settings page with long lists | `plugins/gateway` (`server.ts`, `src/failover.ts`, `src/page.tsx`) |
+| agent tools over a CLI, a live side pane | `plugins/browser` (`src/tools.ts`, `src/live-view.ts`, `src/pane.tsx`) |
+| reading and marking the transcript, a composer button | `plugins/annotate` (`src/passages.ts`, `web.tsx`) |
+| following a file on disk, recolouring Pi | `plugins/themes` (`src/active-theme.ts`, `web.tsx`) |
+| workspace kinds, a start page, import from a folder | `plugins/places` (`server.ts`, `src/place-screen.tsx`, `src/files.ts`) |
+
+## Screens: mockup first
+
+For a new screen or a redesign, show Pedro mockups and wait for a pick before building. Draw them with many items, not
+two or three: the gateway's first board was rejected because it didn't scale to several providers. Done when
+screenshots of the built screen sit side by side with the chosen mockup, in light, dark and phone, and every difference
+is fixed or named.
+
+**MANDATORY** before writing page code or a page test: read [`references/page-traps.md`](references/page-traps.md).
 
 ## The loop
 
@@ -41,8 +63,10 @@ Run every step from the repo root, in one shell (the `source` must precede the n
 3. Edit, test first (vertical slices, see `AGENTS.md` "Tests").
 4. `npm run verify` until it exits 0 with zero warnings: format check (Biome), lint (Biome + ESLint
    strict/stylistic type-checked, `--max-warnings 0`), `tsc`, `pi-roam plugin check` per plugin, `npm test`
-   (`test/**/*.test.ts`), `npm run test:page` (`test/**/*.test.tsx`). `npm run format` fixes formatting and
-   auto-fixable lint first.
+   (`test/**/*.test.ts`), `npm run test:page` (`test/**/*.test.tsx`, each case in a page of a real Chromium).
+   `npm run format` fixes formatting and auto-fixable lint first. `plugin check` also prints warnings about npm
+   metadata (keywords, license, exports) without failing: they don't matter while the plugins aren't on npm. Tests skip
+   without a Chromium, `repos` or `agent-browser`: read the skipped count, a skip is not a pass.
 5. Apply: `pi__control__plugins__apply({})`. Done only when the answer is `kind: "applied"` and
    - every `record.steps[].hosts[]` has `kind: "reloaded"` with an empty `failed` (a `failed` host, or a non-empty
      `failed[].lines`, is a build/load error with `file:line:col`),
@@ -50,10 +74,10 @@ Run every step from the repo root, in one shell (the `source` must precede the n
    - `pageErrors` has no entry for the plugin; after a page (`*.tsx`) change also read
      `pi__control__plugins__errors({ plugin: "pedroklein.<name>" })` once a page has loaded it.
    `kind: "replaced"` gives no record: check the Plugins page.
-   Never change an installed plugin's `package.json` (exports, version): its state goes "needs install", a folder
-   source can't be reinstalled ("current already"), and apply silently skips it (`plugins: []`). A version bump
-   changes both files (`plugin check` wants them equal), so it needs `pi__control__plugins__remove` then `__install`
-   of the folder (data stays). If it happened by accident, restore the installed `package.json` bytes from git.
+   A changed `package.json` (version, exports) shows "needs install" until the Apply that takes it. `plugin check`
+   wants its version and `plugin.json`'s equal, and a `CHANGELOG.md` heading for it, so change all three together. New
+   dependencies need `npm install` before the Apply. On Roam 1.11 the plugin stays on "needs install" whatever you
+   apply: update Pi, or `pi__control__plugins__remove` then `__install` the folder (data stays).
    Apply builds every changed plugin of every source in Pedro's own running Pi (the `~/Dev/pi-roam-demos/*` folders
    too), so a half-finished edit elsewhere ships with yours: check `pi__control__plugins__list` states first if
    unsure.
