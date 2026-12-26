@@ -32,7 +32,7 @@ The installer clones the companion repos with `repos` under `${REPOS_ROOT:-~/Dev
 
 - `packages/home/<pkg>` → `~`: `shell`, `git-base`, `git-personal`, `git-work` (macOS), `pi`, `macos` (macOS), `claude`, `claude-work` (macOS), `omp`.
 - `packages/config/<pkg>` → `~/.config`: `editor`, `session`, `tools`, `appearance`, `utilities`, `fastfetch`, `terminal`, `macos`, `arch`, `tmux`, `opencode`.
-- `packages/home/pi/.pi/agent/`: private `mcp.json` (SAP servers, all `exposure: "codemode"`), `extensions/hai-proxy.ts`, `prompts/theme-import.md`, legacy `profiles/<name>/` (generated into `~/.pi/agent-<name>/` by `pia sync`).
+- `packages/home/pi/.pi/agent/`: private `mcp.json` (SAP servers, all `exposure: "codemode"`), `prompts/theme-import.md`, legacy `profiles/<name>/` (generated into `~/.pi/agent-<name>/` by `pia sync`). `~/.pi/agent/extensions/hai.ts` is no stow file: the installer component `hai-extension` links it to the private HAI provider repo.
 - Selection column of `ownership.tsv`: `common` or a comma list of `macos`, `arch`, `debian`.
 
 ## Places

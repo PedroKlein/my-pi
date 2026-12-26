@@ -19,7 +19,7 @@ Two repos make one `~`: **private** `~/dotfiles` (installer, stow packages, SAP 
 | Skill Claude Code should also get | relative link in **both** my-pi `home/.claude/skills/` and `home/.claude-work/skills/` (e.g. `ln -s ../../../places/code/skills/tdd`) |
 | Pi CLI settings, prompts, subagents, guardrails | my-pi `home/.pi/agent/` |
 | Shared prompt text (CLI + Roam Code) | my-pi `places/code/instructions.md` (`APPEND_SYSTEM.md` is a link to it) |
-| Private Pi files: `mcp.json`, `hai-proxy.ts`, legacy `pia` profiles | dotfiles `packages/home/pi/.pi/agent/` |
+| Private Pi files: `mcp.json`, legacy `pia` profiles | dotfiles `packages/home/pi/.pi/agent/` (the HAI provider is a private repo of its own, linked by the installer's `hai-extension`) |
 | Other tool config | dotfiles `packages/home/<pkg>/` (→ `~`) or `packages/config/<pkg>/` (→ `~/.config`) |
 
 Skill reach differs per runtime: the **CLI** reads `~/.agents/skills` plus the folders listed in my-pi `home/.pi/agent/settings.json` → `"skills"` (code, sap, concur); **Roam** gets place skills only through the places. So a new place with a `skills/` folder also needs a line in that `"skills"` array, written `~/…`.
