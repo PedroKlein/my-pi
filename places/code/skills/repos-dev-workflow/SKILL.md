@@ -1,6 +1,6 @@
 ---
 name: repos-dev-workflow
-description: "Navigate and manage repositories in the ~/Dev canonical layout with the repos CLI and pi-repos registration pipeline. Use for find repo, clone repo, repos list/path/exec/wt/audit, worktrees, dirty-repo audits, registering or indexing repos, and cross-repo commands. Do NOT use for ordinary git operations unrelated to repos. Also covers repository discovery, cloning, audits, indexing, dirty worktrees, registration, and running commands across matching repositories."
+description: "Find, clone and manage repositories in the ~/Dev layout with the repos CLI: list, path, exec, worktrees (wt), audits of dirty repos, registering and indexing, commands across repos. Not for ordinary git work inside one repo."
 ---
 
 # Repos Dev Workflow

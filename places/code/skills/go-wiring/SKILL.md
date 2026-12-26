@@ -1,6 +1,6 @@
 ---
 name: go-wiring
-description: "Go dependency wiring for server constructors and service initialization: dependency ordering, consumer interfaces, nil guards, optional dependencies, functional options, stores, clients, and handlers. Use for wire this up, dependency injection, server.go, Server.New, initialize the service, optional dependency, or constructor design. Do NOT use for general Go idioms or test mechanics. Triggers include add to server constructor, DatabaseManager, initialize the service, service wiring, and constructor pattern."
+description: "Wiring Go services: constructor and dependency order, consumer-side interfaces, nil guards, optional dependencies, functional options for stores, clients and handlers. Use for server.go, Server.New, wire this up, initialize the service, constructor design."
 ---
 
 # Go Wiring Patterns

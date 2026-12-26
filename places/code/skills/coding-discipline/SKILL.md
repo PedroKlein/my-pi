@@ -1,6 +1,6 @@
 ---
 name: coding-discipline
-description: "Universal coding discipline for regression tests, background-job observability, export restraint, linter suppression, exact-command reproduction, and pre-PR verification. Use when writing, reviewing, debugging, or fixing code, especially before claiming work is done. Do NOT replace language or domain guidance such as go-dev or kubernetes. Triggers include bug fix, regression test, PR discipline, background job, long-running process, export, test coverage, build verification, and comment policy."
+description: "Coding discipline for any language: regression tests, observable background jobs, narrow exports, no lint suppressions, reproducing with the exact command, verifying before a PR. Use when writing, reviewing, debugging or fixing code, above all before calling it done. Language and domain skills (go-dev, kubernetes) add to it."
 ---
 
 # Coding Discipline

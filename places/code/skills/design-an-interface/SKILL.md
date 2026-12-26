@@ -1,6 +1,6 @@
 ---
 name: design-an-interface
-description: "Generate multiple radically different interface designs for a module with parallel subagents. Use when designing an API or module interface, comparing designs, or exploring API shapes. Do NOT use for reviewing or critiquing an existing interface; use self-review or grill-me. Triggers include design it twice, interface design, compare designs, module interface, explore API shapes, and design this module."
+description: "Generate several radically different designs for a module's interface with parallel subagents, then compare them. Use for design it twice, designing an API or module interface, exploring API shapes. Not for critiquing an existing interface (grill-me)."
 ---
 
 # Design an Interface

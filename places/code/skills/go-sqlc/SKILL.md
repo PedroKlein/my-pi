@@ -1,6 +1,6 @@
 ---
 name: go-sqlc
-description: "Type-safe SQL in Go with sqlc and goose. Use for schemas, migrations, SQLite or Postgres setup, SQL queries, generated Go code, sqlc generate, goose Up, db.Queries, Querier, and embedded migrations. Do NOT use for dynamic query construction with runtime-selected columns or WHERE clauses; use database/sql or pgx. Covers compile-time-checked query generation, database packages, Postgres setup, query generation, db.Queries, Querier interfaces, and embedded migrations."
+description: "Type-safe SQL in Go with sqlc and goose: schemas, migrations, queries, generated code and embedded migrations on SQLite or Postgres. Use for sqlc generate, goose, db.Queries, Querier. Not for queries built at runtime (database/sql or pgx)."
 ---
 
 # Go + sqlc: Type-Safe SQL

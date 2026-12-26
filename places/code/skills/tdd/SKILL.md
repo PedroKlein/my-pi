@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: "Test-driven development through red-green-refactor and tracer bullet vertical slices. Use for test-first features, bug regression tests, integration tests, prevent this regression, or explicit TDD requests. Do NOT use for general review or Go test mechanics; use go-testing for table tests, httptest, mocks, benchmarks, and similar mechanics. Covers vertical slices, integration-test tracer bullets, bug-bound regressions, and deciding what behavior to test before implementation."
+description: "Test-driven development: red-green-refactor in vertical slices with tracer-bullet integration tests, deciding which behavior to test first. Use for test-first features, regression tests for bugs, or explicit TDD. Not for Go test mechanics (go-testing)."
 ---
 
 # Test-Driven Development

@@ -1,6 +1,6 @@
 ---
 name: go-safety
-description: "Defensive Go coding against panics, corruption, and subtle runtime bugs. Use for nil-prone pointers, interfaces, maps, slices, or channels; typed nil; comma-ok assertions; numeric conversions; defer in loops; atomic files; defensive copies; append or slice aliasing; zero values; and overflow. Do NOT use for synchronization and concurrent-access design; use go-concurrency. Also covers float comparison, sync.Once, int overflow, type assertions, channel nil behavior, and resource-lifecycle mistakes."
+description: "Defensive Go against panics, corruption and subtle runtime bugs: nil pointers, maps and channels, typed nil, comma-ok assertions, numeric conversion and overflow, slice aliasing, defer in loops, atomic file writes, zero values. Not for synchronization design (go-concurrency)."
 ---
 
 # Go Safety: Correctness & Defensive Coding

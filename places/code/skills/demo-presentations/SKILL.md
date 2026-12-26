@@ -1,6 +1,6 @@
 ---
 name: demo-presentations
-description: "Build reproducible product-demo videos from real browser workflows: Playwright drives and captures, Remotion edits (pacing, cursor, zooms, cards) and renders. Use for product demos, feature walkthrough videos, scripted UI recordings, or previewing, capturing, editing and rendering a demo. Do NOT use for ordinary end-to-end tests, non-browser motion graphics or live presentations."
+description: "Build reproducible product-demo videos from real browser workflows: Playwright drives and records, Remotion edits (pacing, cursor, zooms, cards) and renders. Use for product demos, feature walkthroughs and scripted UI recordings. Not for end-to-end tests, motion graphics or live presentations."
 ---
 
 # Demo Presentations

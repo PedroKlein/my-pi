@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: "Build and sharpen a project's domain model: challenge terms against the glossary, stress-test them with edge cases, and update CONTEXT.md and ADRs as decisions settle. Use for domain model, ubiquitous language, DDD, bounded context, glossary, naming confusion, or recording an ADR. Do NOT use for API schemas, database or code naming, or architecture work without a vocabulary question."
+description: "Build and sharpen a project's domain model: challenge terms against the glossary, test them on edge cases, and update CONTEXT.md and ADRs as decisions settle. Use for domain model, ubiquitous language, DDD, bounded context, glossary, naming confusion, recording an ADR. Not for API, database or code naming."
 ---
 
 # Domain Modeling

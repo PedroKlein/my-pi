@@ -1,6 +1,6 @@
 ---
 name: verify
-description: "Independently verify completed work with frozen criteria, gathered evidence, and blind parallel reviewers. Use for verify this, check if done, are we done, review the work, independent review, blind review, /verify, or /freeze. Do NOT use during implementation; use proof-of-work while building. It freezes the rubric, gathers verification data, and runs four specialized reviewers as one independent review group."
+description: "Independently verify finished work: freeze the criteria, gather evidence, and run four blind reviewers in parallel. Use for verify this, are we done, review the work, /verify, /freeze. Not during implementation (proof-of-work)."
 ---
 
 # Verify: Independent Work Verification

@@ -1,6 +1,6 @@
 ---
 name: proof-of-work
-description: "Implementation discipline that turns build claims into durable proof artifacts. Use while building features or fixing bugs with frozen acceptance criteria, strict verification, TDD, prove it works, or show evidence. Do NOT use for planning or post-work verification; use verify after implementation. Covers implementation with frozen criteria, bug-bound regression evidence, build-mode verification, and evidence that a blind reviewer can inspect."
+description: "Build features and fix bugs against frozen acceptance criteria, leaving proof a blind reviewer can check: tests, regression evidence, verification output. Use while building, for prove it works or show evidence. Not for planning or reviewing finished work (verify)."
 ---
 
 # Proof of Work: Evidence Over Claims

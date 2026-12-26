@@ -1,6 +1,6 @@
 ---
 name: go-testing
-description: "Go test mechanics and patterns: table-driven tests, testify, mocks or stubs, httptest, goleak, fuzzing, benchmarks, integration tests, concurrent tests, t.Parallel, synctest, helpers, and coverage. Use when writing, reviewing, or debugging Go tests. Do NOT use for TDD methodology or red-green-refactor decisions; use tdd. Covers test organization, goroutine-leak detection, acceptance tests, test helpers, mock and stub boundaries, test coverage, and concurrent-test design."
+description: "Go test mechanics: table-driven tests, testify, mocks and stubs, httptest, goleak, fuzzing, benchmarks, integration and concurrent tests, t.Parallel, synctest, helpers, coverage. Use when writing, reviewing or debugging Go tests. Not for the TDD method (tdd)."
 ---
 
 # Go Testing

@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: "Build a throwaway prototype to answer a design question: a tiny terminal app for logic, state or data shape, or several different UI variants on one route for how something should look. Use for prototype this, spike this, does this state machine work, how should this look. Do NOT use for real feature work (tdd, proof-of-work), interface design on paper (design-an-interface), or when the answer is already clear."
+description: "Build a throwaway prototype to answer a design question: a tiny terminal app for logic, state or data shape, or several UI variants on one route. Use for prototype this, spike this, does this state machine work, how should this look. Not for real features (tdd, proof-of-work) or when the answer is clear on paper."
 ---
 
 # Prototype

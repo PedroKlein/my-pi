@@ -1,6 +1,6 @@
 ---
 name: kubernetes
-description: "Kubernetes debugging and operations for kubectl, Helm, Flux, kustomize, pods, deployments, and CRDs. Use for failed or stuck reconciliation, rollouts, OOMKilled, CrashLoopBackOff, ImagePullBackOff, pod crashes, or CRDs not applying. GitOps-first: diagnose with kubectl; change desired state through GitOps rather than deploying imperatively. Triggers include k8s, debug pod, deployment not rolling out, CRD not applying, reconciliation stuck, kustomization, and pod is crashing."
+description: "Kubernetes debugging and operations with kubectl, Helm, Flux and kustomize, GitOps first: diagnose with kubectl, change the desired state in Git. Use for crashing or pending pods, CrashLoopBackOff, OOMKilled, ImagePullBackOff, stuck rollouts or reconciliation, CRDs not applying."
 ---
 
 # Kubernetes Operations Skill

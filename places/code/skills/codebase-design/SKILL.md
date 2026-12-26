@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: "Deep-module design vocabulary: module, interface, implementation, depth, seam, adapter, leverage, locality. Use when placing seams, choosing module boundaries, deepening shallow modules, improving testability, or making code AI-navigable. Do NOT use for exploring several interface designs (design-an-interface) or domain terminology (domain-modeling)."
+description: "Deep-module design vocabulary (module, interface, depth, seam, adapter, leverage, locality) for placing seams, choosing module boundaries, deepening shallow modules and improving testability. Not for comparing several interface designs (design-an-interface) or domain terms (domain-modeling)."
 ---
 
 # Codebase Design

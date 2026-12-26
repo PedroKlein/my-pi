@@ -1,6 +1,6 @@
 ---
 name: rebase
-description: "Rebase the current feature branch onto the latest master and push with --force-with-lease, checking for a clean tree first and resolving conflicts with the project's patterns. Use for rebase, sync with master, update branch, /rebase, or syncing a worktree's branch. Do NOT use for merges, cherry-picks or squashing before a PR."
+description: "Rebase the current branch onto the latest master and push with --force-with-lease: clean tree first, conflicts resolved by the project's patterns. Use for rebase, sync with master, update branch, /rebase. Not for merges, cherry-picks or squashing."
 ---
 
 # Rebase

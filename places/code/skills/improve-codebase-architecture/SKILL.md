@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: "Scan a codebase for deepening opportunities, show them ranked in an HTML report, then grill through the one picked. Use for an architectural pass over an area: ball of mud, hard to test, too many small modules, find refactors, improve architecture. Do NOT use for a refactor already decided, interface design for a chosen candidate (design-an-interface), or a bug's root cause (diagnose)."
+description: "Scan a codebase for deepening opportunities, rank them in an HTML report, then grill through the one picked. Use for an architectural pass: ball of mud, hard to test, too many small modules, find refactors. Not for a refactor already decided, a chosen candidate's interface (design-an-interface) or bugs (diagnose)."
 ---
 
 # Improve Codebase Architecture

@@ -1,6 +1,6 @@
 ---
 name: go-dev
-description: "Idiomatic, senior-level Go conventions for features, refactors, bug fixes, tests, and architecture: project structure, error handling, interfaces, naming, concurrency, and dependency injection. Use for .go files, Go modules, is this idiomatic, or how should I structure this? Do NOT use for basic Go tutorials or standard-library lookups. Covers project structure, naming, interfaces, dependency injection, concurrency boundaries, and non-obvious conventions a senior reviewer would flag."
+description: "Senior-level Go conventions for features, refactors, fixes and architecture: project structure, error handling, interfaces, naming, dependency injection. Use for .go files and Go modules, is this idiomatic, how should I structure this. Not for Go basics or standard-library lookups."
 ---
 
 # Go Development Conventions

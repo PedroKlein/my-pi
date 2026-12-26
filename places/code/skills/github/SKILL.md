@@ -1,6 +1,6 @@
 ---
 name: github
-description: "GitHub and GitHub Enterprise operations for PRs, branches, checks, merges, pushes, GitHub Actions, CI runners, and workflow availability. Use for GitHub URLs or prompts mentioning PR, pull request, branch, checks, merge, workflow, action, CI, or runner. Do NOT use for inline PR review comments; use gh-pr-review. Covers reviews, branch synchronization, action availability, and checking or troubleshooting workflow runs without taking over inline review-comment posting."
+description: "GitHub and GitHub Enterprise work with gh: PRs, branches, checks, merges, pushes, Actions runs and runners. Use for GitHub URLs, pull requests, CI checks, workflows and failing runs. Not for posting inline PR review comments."
 ---
 
 # GitHub

@@ -1,6 +1,6 @@
 ---
 name: pi-extension-dev
-description: "Develop, test and wire Pedro's pi CLI extensions: the pnpm monorepo ~/Dev/github.com/PedroKlein/pi-extensions/main (@pedro_klein/pi-* such as pi-gateway, pi-memory, pi-repos) and the AI Core provider in ~/Dev/github.com/PedroKlein/pi-aicore-provider/main. Use for building, testing, publishing (changesets) or debugging them, a change that doesn't show up in pi, or the packages list in ~/.pi/agent/settings.json. Do NOT use for Roam plugins, my-pi skills or the Go CLIs."
+description: "Develop, test and wire Pedro's pi CLI extensions: the pnpm monorepo ~/Dev/github.com/PedroKlein/pi-extensions/main (@pedro_klein/pi-*) and the AI Core provider in ~/Dev/github.com/PedroKlein/pi-aicore-provider/main; changesets, the packages list in ~/.pi/agent/settings.json, a change that doesn't show up in pi. Not for Roam plugins, skills or the Go CLIs."
 ---
 
 Two repos, one wiring point. The **live copy** pi loads for Pedro's own packages is the worktree itself (a local path source), so an edit in the repo *is* the deployed change — there is no install step to repeat, only a rebuild where noted and a pi restart or `/reload`.

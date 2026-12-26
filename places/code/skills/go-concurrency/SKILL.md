@@ -1,6 +1,6 @@
 ---
 name: go-concurrency
-description: "Go concurrency patterns and safety for goroutines, channels, select, sync primitives, errgroup, singleflight, worker pools, and fan-out/fan-in. Use for goroutine leaks, data races, race conditions, deadlocks, WaitGroup, RWMutex, context cancellation, channel ownership, concurrent maps, sync.Pool, and atomics. Do NOT use for general Go idioms or error handling; use go-dev. Also covers channel direction, select behavior, errgroup cancellation, singleflight, fan-out/fan-in, and ownership of channel closure."
+description: "Safe Go concurrency: goroutines, channels and who closes them, select, sync primitives, atomics, errgroup, singleflight, worker pools, fan-out/fan-in, context cancellation. Use for goroutine leaks, data races, deadlocks and concurrent design. Not for general Go idioms (go-dev)."
 ---
 
 # Go Concurrency

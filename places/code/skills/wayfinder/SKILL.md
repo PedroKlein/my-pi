@@ -1,6 +1,6 @@
 ---
 name: wayfinder
-description: "Plan work too big for one agent session as a map of decision tickets on the repo's tracker, and resolve them one at a time until the way is clear. Use when the destination is still foggy and needs investigation first: wayfind, chart the map, we don't know what to build yet, too big to plan in one session."
+description: "Plan work too big for one session as a map of decision tickets on the repo's tracker, resolving them one at a time until the way is clear. Use when what to build is still unknown and needs investigation first: wayfind, chart the map, too big to plan in one session."
 ---
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's task tracker, then works its **decision tickets** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.

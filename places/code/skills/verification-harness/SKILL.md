@@ -1,6 +1,6 @@
 ---
 name: verification-harness
-description: "Set up or audit a repo's agent-friendly verification harness (an AGENTS.md section, .agents/skills/verification-harness/, .agents/verification/) so any agent can prove its work. Use for set up verification, audit a test harness, add quality gates, mutation or visual regression testing, or make a repo agent-friendly. Do NOT use to build features (tdd, proof-of-work) or to verify one piece of work (verify)."
+description: "Set up or audit a repo's verification harness for agents (an AGENTS.md section, .agents/skills/verification-harness/, .agents/verification/) so any agent can prove its work. Use for quality gates, auditing tests, mutation or visual regression testing, making a repo agent-friendly. Not for building (tdd) or verifying one change (verify)."
 ---
 
 # Verification Harness Skill

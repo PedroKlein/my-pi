@@ -1,6 +1,6 @@
 ---
 name: diagnose
-description: "Disciplined bug and performance diagnosis: reproduce, minimise, hypothesise, instrument, fix, and regression-test. Use for broken or failing behavior, flaky tests, intermittent failures, performance regressions, and prompts such as diagnose this, debug this, why is this breaking, or it worked before. Also use for test keeps failing, flaky test, stuck on a bug, cannot figure out why, and not working as expected."
+description: "Disciplined diagnosis of bugs and performance regressions: reproduce, minimise, hypothesise, instrument, fix, add a regression test. Use for broken or flaky behavior, intermittent failures, slowdowns, debug this, why is this breaking, it worked before."
 ---
 
 # Diagnose

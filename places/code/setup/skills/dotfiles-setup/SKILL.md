@@ -1,6 +1,6 @@
 ---
 name: dotfiles-setup
-description: "Decide where a piece of Pedro's setup belongs across ~/dotfiles (private) and my-pi (public): skills, Pi settings, prompts, Claude links, Stow packages, place.json and Roam places; restow, keep ownership.tsv and the Stow fixture in sync, import places, verify. Use for dotfiles, my-pi, stow, adding or moving a skill, place.json, import place, or a dangling ~ symlink. Do NOT use for the code of the Go CLIs, pi extensions, Roam plugins or the AI Core provider."
+description: "Where a piece of Pedro's setup belongs across ~/dotfiles (private) and my-pi (public): skills, Pi settings and prompts, Claude links, Stow packages, place.json and Roam places; then restow, sync ownership.tsv and the Stow fixture, import places, verify. Not for the code of the Go CLIs, pi extensions, Roam plugins or the AI Core provider."
 ---
 
 # Dotfiles setup

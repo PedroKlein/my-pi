@@ -1,6 +1,6 @@
 ---
 name: resolving-merge-conflicts
-description: "Work through an in-progress merge, rebase or cherry-pick conflict hunk by hunk, resolving each by the intent of both sides, then finish the operation without aborting. Use for conflict markers, both modified, CONFLICT, resolve conflicts, fix the merge, finish this rebase. Do NOT use for a rebase before conflicts (rebase), squashing, or merge-versus-rebase strategy."
+description: "Resolve an in-progress merge, rebase or cherry-pick conflict hunk by hunk by each side's intent, then finish the operation, never abort it. Use for conflict markers, both modified, CONFLICT, finish this rebase. Not for rebasing before conflicts (rebase) or merge-versus-rebase strategy."
 ---
 
 # Resolving Merge Conflicts
