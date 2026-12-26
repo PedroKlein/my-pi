@@ -86,13 +86,15 @@ calls; `plugins/places/test/tools.test.ts`) or `testModelProvider` on a `testSer
 against a real server, with a model"). Read `pi:testing` before writing one.
 
 To look around by hand instead, use a **lab Pi**: a second Pi in its own folder with only this repo's plugins and
-fake models, driven by `agent-browser` (headless; `agent-browser skills get core` before the first use). Never sign a
+fake models, driven by the Browser tools (`pedroklein__browser__tools`: open, snapshot, click, fill, wait, read,
+screenshot, close; your session's own headless browser, a screenshot comes back as an image to `image()`), or by
+`agent-browser` through bash where they aren't (`agent-browser skills get core` before the first use). Never sign a
 browser in to Pedro's own Pi (port 8799): it would act as its owner, and a bad apply there cuts off your own session.
 
 1. `PI_LAB=<your session's short name> scripts/lab.sh up`: starts `/tmp/pi-<name>` on a free port, installs
    `plugins/*` and the fake model provider, prints an owner sign-in link. Use your own `PI_LAB` name: other agents run
    lab Pis too, and `down` deletes the folder. Prefix every later `lab.sh` call with the same `PI_LAB`.
-2. Use your own browser session on every call (`agent-browser --session <name> …`). `open <link>`, then
+2. With bash, use your own browser session on every call (`agent-browser --session <name> …`). `open <link>`, then
    `open http://127.0.0.1:<port>/?app=pi.coding.app` (home is onboarding; the port is in the link and in
    `lab.sh status`). "Show all things" lists Global's things; a plugin's tool things sit under "Agent tools".
 3. `snapshot -i -c` for refs, `click @eN`, `fill @eN <text>`, `wait --text <text>`, `read` for the page's text.
