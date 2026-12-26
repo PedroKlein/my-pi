@@ -8,7 +8,6 @@ description: >
   edge cases: force-with-lease rejection, empty commits, diverged upstream, stash-pop conflicts,
   worktree stale-ref. Do NOT use for merging branches, cherry-picking individual commits, or
   squashing a branch's commits before a PR (those need different commands).
-disable-model-invocation: true
 ---
 
 # Rebase

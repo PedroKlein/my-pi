@@ -13,7 +13,6 @@ description: >
   environment", "make this repo agent-friendly", "gate for agent PRs", "how do agents prove
   work here". Do NOT use to author features (use tdd or proof-of-work); do NOT use to
   verify a specific piece of work (use verify).
-disable-model-invocation: true
 ---
 
 # Verification Harness Skill

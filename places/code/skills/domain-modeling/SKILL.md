@@ -1,7 +1,6 @@
 ---
 name: domain-modeling
 description: Build and sharpen a project's domain model — challenge terms against the glossary, stress-test with edge-case scenarios, and update CONTEXT.md and ADRs inline as decisions crystallise. Use when the user wants to pin down domain terminology or a ubiquitous language, resolve naming confusion, record an architectural decision, or when another skill needs to maintain the domain model. Triggers on "domain model", "ubiquitous language", "DDD", "domain-driven design", "CONTEXT.md", "terminology alignment", "naming confusion", "glossary", "ADR", "bounded context", "canonical term", "domain vocabulary". Do NOT use for defining technical/API schemas, database column names, or code naming conventions — those are implementation artifacts, not domain language. Do NOT use for general code review or architecture planning without a naming/vocabulary component.
-disable-model-invocation: true
 ---
 
 # Domain Modeling

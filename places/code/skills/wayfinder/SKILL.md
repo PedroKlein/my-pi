@@ -1,7 +1,6 @@
 ---
 name: wayfinder
 description: Plan a huge chunk of work — more than one agent session can hold — as a shared map of decision tickets on the repo's task tracker, and resolve them one at a time until the way to the destination is clear. Use when the work is too big to spec upfront, wrapped in fog, and the user needs to *find the way* through investigation rather than *build straight to* a known destination. Triggers on "wayfind", "chart the map", "we don't know what to build yet", "too big to plan in one session", "decision map", "investigation ticket", "fog of war on this feature".
-disable-model-invocation: true
 ---
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's task tracker, then works its **decision tickets** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.

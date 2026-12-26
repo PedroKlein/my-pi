@@ -2,7 +2,6 @@
 name: resolving-merge-conflicts
 description: >-
   Work through an in-progress git merge or rebase conflict hunk by hunk, resolving by intent traced to each side's primary source, then finish the operation — never `--abort`. Use when the user is in the middle of a merge or rebase with conflicts, or asks to "resolve conflicts", "fix the merge", "finish this rebase". Triggers on merge conflict markers, `git status` reporting `both modified`, "conflict in <file>", "CONFLICT", "rebase conflict", "cherry-pick conflict". Do NOT use for rebasing onto master before conflicts arise (that's the rebase skill), for squashing commits, or for merge-vs-rebase strategy discussions.
-disable-model-invocation: true
 ---
 
 # Resolving Merge Conflicts

@@ -1,7 +1,6 @@
 ---
 name: prototype
 description: Build a throwaway prototype to answer a design question — either a tiny interactive terminal app for logic/state/data-shape questions, or several radically different UI variations on one route for "what should this look like" questions. Use when the user wants to sanity-check whether a state model or logic feels right, explore what a UI should look like, or push a design decision from "vibes on paper" to "press buttons and see what breaks". Triggers on "prototype this", "spike this", "throwaway prototype", "how should this look", "does this state machine work", "let me see it", "make a demo", "sketch this out in code". Do NOT use for real feature work (that's proof-of-work / tdd / building), for interface exploration without runnable code (that's design-an-interface / codebase-design DESIGN-IT-TWICE), or when the answer is already clear on paper.
-disable-model-invocation: true
 ---
 
 # Prototype
