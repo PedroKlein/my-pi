@@ -50,6 +50,10 @@ Run every step from the repo root, in one shell (the `source` must precede the n
    - `pageErrors` has no entry for the plugin; after a page (`*.tsx`) change also read
      `pi__control__plugins__errors({ plugin: "pedroklein.<name>" })` once a page has loaded it.
    `kind: "replaced"` gives no record: check the Plugins page.
+   Never change an installed plugin's `package.json` (exports, version): its state goes "needs install", a folder
+   source can't be reinstalled ("current already"), and apply silently skips it (`plugins: []`). Bump only
+   `plugin.json`'s version (and keep the two equal for `plugin check`); if it happened, restore the installed
+   `package.json` bytes from git, or remove and install the source again.
    Apply builds every changed plugin of every source in Pedro's own running Pi (the `~/Dev/pi-roam-demos/*` folders
    too), so a half-finished edit elsewhere ships with yours: check `pi__control__plugins__list` states first if
    unsure.
