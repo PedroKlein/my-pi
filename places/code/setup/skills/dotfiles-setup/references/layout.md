@@ -39,7 +39,7 @@ The installer clones the companion repos with `repos` under `${REPOS_ROOT:-~/Dev
 
 | Folder | `id` | Notes |
 |---|---|---|
-| my-pi `places/code` | `code` | coding rules, coding skills, Playwright MCP |
+| my-pi `places/code` | `code` | coding rules, coding skills |
 | my-pi `places/quick` | `quick` | Haiku, skills/AGENTS.md/templates off |
 | dotfiles `places/sap` | `code.sap` | imported inside Code; sap-jira and knowledge-sap MCP; skills `sap-cam`, `sap-jira` |
 | dotfiles `places/sap/concur` | `code.sap.concur` | inside SAP; skills `brew`, `ccps-sre-opi`, `opi-exception` |

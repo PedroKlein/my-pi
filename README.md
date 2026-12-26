@@ -23,7 +23,7 @@ My public [Pi](https://pi.dev) configuration, for both the pi CLI and Pi Roam. M
 
 | Place | What it sets |
 |---|---|
-| `places/code` | Any programming. My coding and git rules in `instructions.md`, my coding skills in `skills/`, Claude Opus 5.5 at medium thinking, the Playwright MCP server |
+| `places/code` | Any programming. My coding and git rules in `instructions.md`, my coding skills in `skills/`, Claude Opus 5.5 at medium thinking |
 | `places/code/setup` | A workstream inside Code for changing my own setup: my config, Pi Roam plugin, pi extension and CLI repos, how they connect, and skills for working on them |
 | `places/quick` | Short answers, Claude Haiku 5.5 at low thinking; skills, AGENTS.md files and prompt templates off |
 
