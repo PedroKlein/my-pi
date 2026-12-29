@@ -7,6 +7,14 @@
 - Fix root causes at the shared path, not symptoms at callers. Avoid unrelated refactors.
 - Test observable behavior through public interfaces. A bug fix needs a regression test that fails before the fix and passes after it.
 
+# Edge cases
+
+- An edge case is worth code only if you can name who hits it in real use of this project and what breaks for them. That an input is possible isn't enough.
+- If you can't, leave the code alone and list it in one line under "Left alone". List everything you left out, so I can disagree.
+- If a fix adds more complexity than the problem costs, recommend not fixing it, even when the case is real.
+- Always report data loss, security problems and anything that can't be undone.
+- "Nothing worth fixing" is a good review.
+
 # Git workflow
 
 - You may stage, commit, and push task-related changes without asking for confirmation. Inspect the diff, run the repository's bounded checks, and preserve unrelated or pre-existing work. Follow repository branch protections and workflow conventions; do not create a branch or PR when the repository uses direct commits.

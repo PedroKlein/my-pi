@@ -32,7 +32,7 @@ Before claiming tests prove your work:
 |-------|-----|
 | Would the test FAIL if you reverted your change? | Proves it exercises your code |
 | Does the assertion check behavior, not implementation? | Survives refactoring |
-| Is there at least one error/edge case test? | Happy path alone proves little |
+| Does a test cover each failure someone is likely to hit? | Happy path alone proves little, and a case nobody hits proves nothing |
 | Does the test use realistic inputs? | Toy inputs miss real bugs |
 
 ## Criterion-Mapped Evidence
@@ -52,9 +52,9 @@ A reviewer can verify each AC without reading implementation code.
 
 - **Testing the mock** — assertion verifies mock setup, not real code. Ask: "If I deleted my implementation, would this test still pass?" If yes → testing the mock.
 - **Tautological tests** — `expect(fn()).toBeDefined()` proves existence, not behavior.
-- **Coverage theater** — touching lines without exercising edge cases or error paths.
+- **Coverage theater** — touching lines without asserting what they do.
 - **"Tests pass" without showing assertions** — reviewer can't verify what was tested.
-- **Happy path only** — one golden-path test; no error, edge, or boundary tests.
+- **Happy path only** — one golden-path test, though people are likely to hit a failure it leaves out.
 - **Existing tests "good enough"** — if tests exist but don't meet the checklist above, add assertions. Show the before/after diff as evidence.
 - **Screenshot of code** instead of screenshot of running behavior — code is not evidence of behavior.
 
