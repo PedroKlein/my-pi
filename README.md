@@ -12,6 +12,7 @@ My public [Pi](https://pi.dev) configuration, for both the pi CLI and Pi Roam. M
 | `home/.pi/agent/{keybindings,web-search,pi-term}.json` | CLI settings | CLI |
 | `home/.pi/agent/extensions/` | `guardrails.json` and `theme-live-reload.ts` | CLI |
 | `home/.pi/agent/agents/` | Subagent definitions (reviewers, planner, scout, oracle…) | CLI |
+| `home/.config/pi/AGENTS.md` | Base global instructions for how agents answer me | Roam |
 | `home/.pi/agent/prompts/` | Prompt templates; `home/.config/pi/prompts/` links them for Roam | CLI and Roam |
 | `home/.pi/agent/APPEND_SYSTEM.md` | A link to `places/code/instructions.md` | CLI |
 | `home/.claude/skills/`, `home/.claude-work/skills/` | The subset of skills Claude Code gets, as links | Claude Code |
@@ -25,7 +26,7 @@ My public [Pi](https://pi.dev) configuration, for both the pi CLI and Pi Roam. M
 |---|---|
 | `places/code` | Any programming. My coding and git rules in `instructions.md`, my coding skills in `skills/`, Claude Opus 5.5 at medium thinking |
 | `places/code/setup` | A workstream inside Code for changing my own setup: my config, Pi Roam plugin, pi extension and CLI repos, how they connect, and skills for working on them |
-| `places/quick` | Short answers, Claude Haiku 5.5 at low thinking; skills, AGENTS.md files and prompt templates off |
+| `places/quick` | Short answers, Claude Haiku 5.5 at low thinking; skills, prompt templates, and machine/working-folder AGENTS.md off (server global AGENTS.md stays on) |
 
 My work profiles live in my dotfiles and are imported inside Code: Code › SAP › Concur, each level adding only its own instructions, skills and MCP servers. The CLI has no places, so `settings.json` lists every level's `skills` folder. Workstreams go under the deepest profile they need.
 
