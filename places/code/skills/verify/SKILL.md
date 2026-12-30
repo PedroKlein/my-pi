@@ -30,6 +30,9 @@ subagent({
 
 6. **Synthesize** — map verdicts to failure recovery table, report unified result
 
+In Pi Roam those four agents don't exist. Spawn four subagents with `pi__subagents__tools__spawn` in one
+script, each with `once: true`, and put its focus from the table below in its `task`.
+
 This is ONE atomic foreground run. Blocks until ALL complete. Interrupt kills all.
 
 ## The 4 Reviewers
@@ -57,6 +60,13 @@ Each prompt must include:
 - Correctness: "Find tests that pass even without the implementation"
 - Quality: "Find where this diverges from repo patterns"
 - Safety: "Find what breaks downstream"
+
+## Real, but leave it
+
+A reviewer looks for what breaks the criteria, not for every input that could. A finding outside the criteria names who
+hits it in real use, what breaks for them and roughly how many lines the fix adds. Without a person who hits it, or when
+the fix adds more complexity than the problem costs, its result is LEAVE: list it in one line, don't fix it, and don't
+count it as a FAIL. Data loss, security and anything that can't be undone are never LEAVE.
 
 ## Locked rubric protocol
 
@@ -135,6 +145,7 @@ The five reviewer biases to watch for when synthesizing:
 | Quality FAIL | Refactor without changing behavior |
 | Safety FAIL | Add safety nets (rollback, feature flag) |
 | Multiple FAIL | Re-read criteria cold, find root cause before fixing |
+| LEAVE | List it for the user; no fix and no new round |
 | Contradictions | DON'T unfreeze — investigate which reviewer is wrong |
 
 After 2 failed re-verifications on the same criterion → escalate to user.
