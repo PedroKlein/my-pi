@@ -49,7 +49,7 @@
     }
   },
   "enableSkillCommands": true,
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.12.0",
   "subagents": {
     "watchdog": {
       "enabled": true,
